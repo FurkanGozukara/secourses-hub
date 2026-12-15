@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate ComfyUI &amp; SwarmUI on RunPod Tutorial with Addition RTX 5000 Series GPUs &amp; 1-Click to Setup | SECourses</title>
+<meta name="description" content="If you want to use ComfyUI or SwarmUI with ComfyUI backend on RunPod cloud platform, this is the ultimate tutorial that you will find to step by step install…">
+<link rel="canonical" href="https://furkangozukara.github.io/secourses-hub/tutorials/ultimate-comfyui-swarmui-on-runpod-tutorial-with-addition-rtx-50-r02kpf9y3_w/">
+<link rel="alternate" type="application/rss+xml" title="SECourses Tutorials RSS" href="https://furkangozukara.github.io/secourses-hub/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ultimate ComfyUI &amp; SwarmUI on RunPod Tutorial with Addition RTX 5000 Series GPUs &amp; 1-Click to Setup | SECourses">
+<meta property="og:description" content="If you want to use ComfyUI or SwarmUI with ComfyUI backend on RunPod cloud platform, this is the ultimate tutorial that you will find to step by step install…">
+<meta property="og:image" content="https://i.ytimg.com/vi/R02kPf9Y3_w/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--card2:#172033;--border:#24314a;--txt:#e8eefc;--muted:#9fb0d0;--accent:#4f8cff;--accent2:#ff5c39;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:#7cb0ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--txt)}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem}
+.navlinks a{color:var(--muted);font-weight:600}.navlinks a:hover{color:#fff}
+.hero{padding:36px 0 24px;border-bottom:1px solid var(--border);background:radial-gradient(circle at top right,rgba(79,140,255,.15),transparent 55%)}
+.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2}
+.hero p{margin:0 0 18px;color:var(--muted);max-width:780px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid var(--border);background:var(--card2);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.btn-yt{background:#dc2626;border-color:#dc2626}.btn-pt{background:#f97316;border-color:#f97316}.btn-site{background:var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 16px;align-items:center}
+.search{flex:1;min-width:240px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.96rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.84rem;font-weight:600}
+.chip.active,.chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:#3a517d}
+.thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:#090d14;display:block}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:.78rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--card2);padding:2px 8px;border-radius:6px;color:#b9cef7;font-weight:600}
+.card h3{margin:0;font-size:1rem;line-height:1.35}.card h3 a{color:#fff}
+.card p{margin:0;color:var(--muted);font-size:.86rem;flex:1}
+.card-links{display:flex;gap:10px;font-size:.82rem;font-weight:700;padding-top:6px;border-top:1px solid var(--border)}
+.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;border:1px solid var(--border);background:#000;margin:18px 0}
+.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:22px 0 48px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:1.15rem}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.9rem}
+.chapters li{display:flex;gap:10px;padding:5px 8px;border-radius:8px;background:var(--card2)}
+.ts{font-family:ui-monospace,monospace;color:#7cb0ff;font-weight:700;white-space:nowrap}
+.about-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:26px 0}
+.about-box img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.86rem;margin-top:40px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Ultimate ComfyUI & SwarmUI on RunPod Tutorial with Addition RTX 5000 Series GPUs & 1-Click to Setup", "description": "If you want to use ComfyUI or SwarmUI with ComfyUI backend on RunPod cloud platform, this is the ultimate tutorial that you will find to step by step install…", "thumbnailUrl": ["https://i.ytimg.com/vi/R02kPf9Y3_w/maxresdefault.jpg"], "uploadDate": "2025-06-10", "duration": "PT28M2S", "embedUrl": "https://www.youtube-nocookie.com/embed/R02kPf9Y3_w", "contentUrl": "https://www.youtube.com/watch?v=R02kPf9Y3_w", "author": {"@type": "Person", "name": "Dr. Furkan Gözükara", "url": "https://furkangozukara.com/"}}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="../../index.html"><img src="../../assets/secourses-avatar.jpg" alt="SECourses"><span>SECourses Hub</span></a>
+  <nav class="navlinks">
+    <a href="../../index.html">All Tutorials</a>
+    <a href="../../courses/index.html">7 Full Courses</a>
+    <a href="https://furkangozukara.com/" target="_blank" rel="noopener">furkangozukara.com</a>
+    <a href="https://www.youtube.com/@SECourses" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">Patreon</a>
+    <a href="https://t.me/SECoursesOfficial" target="_blank" rel="noopener">Telegram</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div style="padding-top:20px;font-size:.86rem;color:var(--muted)"><a href="../../index.html">All Tutorials</a> / <span>AI Image &amp; ComfyUI</span></div>
+  <h1 style="margin:10px 0 8px;font-size:clamp(1.4rem,2.6vw,2rem)">Ultimate ComfyUI &amp; SwarmUI on RunPod Tutorial with Addition RTX 5000 Series GPUs &amp; 1-Click to Setup</h1>
+  <div class="meta"><span class="badge">AI Image &amp; ComfyUI</span><span>Published 2025-06-10</span><span>Duration 28:02</span><span>By Dr. Furkan Gözükara (SECourses)</span></div>
+  <div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/R02kPf9Y3_w" title="Ultimate ComfyUI &amp; SwarmUI on RunPod Tutorial with Addition RTX 5000 Series GPUs &amp; 1-Click to Setup" loading="lazy" allowfullscreen></iframe></div>
+  <div class="cta-row">
+    <a class="btn btn-yt" href="https://www.youtube.com/watch?v=R02kPf9Y3_w" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <a class="btn btn-pt" href="https://www.patreon.com/posts/Advanced-ComfyUI-1-Click-Installer-105023709" target="_blank" rel="noopener">⚡ 1-Click Installers &amp; Presets (Patreon)</a>
+    <a class="btn btn-site" href="https://furkangozukara.com/apps/comfyui-swarmui-on-runpod-tutorial-1-click-setup-with-rtx-5000-gpus/" target="_blank" rel="noopener">🌐 Source Page on furkangozukara.com</a>
+  </div>
+  <div class="two-col">
+    <div><div class="panel"><h2>Chapters (34)</h2><ul class="chapters"><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=0s" target="_blank" rel="noopener">0:00</a><span>Introduction to ComfyUI &amp; SwarmUI Installation on RunPod</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=22s" target="_blank" rel="noopener">0:22</a><span>Advanced Features of the One-Click Installer (Sage Attention, xFormers, Blackwell)</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=63s" target="_blank" rel="noopener">1:03</a><span>Demonstration on RTX Pro 6000 GPU &amp; VRAM Optimization</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=112s" target="_blank" rel="noopener">1:52</a><span>Introducing the High-Speed Unified Model Downloader</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=126s" target="_blank" rel="noopener">2:06</a><span>Starting the Tutorial: Downloading &amp; Preparing the Installer Files</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=165s" target="_blank" rel="noopener">2:45</a><span>Registering and Setting Up Your RunPod Account &amp; Billing</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=184s" target="_blank" rel="noopener">3:04</a><span>Selecting the Optimal RunPod GPU (RTX Pro 6000) and Server</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=234s" target="_blank" rel="noopener">3:54</a><span>Critical Step: Configuring the RunPod Pod Template (PyTorch 2.2.0)</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=260s" target="_blank" rel="noopener">4:20</a><span>Setting Volume Disk, Container Disk, and Exposing HTTP Ports</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=309s" target="_blank" rel="noopener">5:09</a><span>Deploying the Pod and Accessing the Jupyter Lab Interface</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=346s" target="_blank" rel="noopener">5:46</a><span>Uploading and Extracting the ComfyUI Installer on RunPod</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=376s" target="_blank" rel="noopener">6:16</a><span>Running the ComfyUI Installation Command in the Terminal</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=442s" target="_blank" rel="noopener">7:22</a><span>How to Start ComfyUI with Custom Launch Arguments (e.g., --gpu-only)</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=493s" target="_blank" rel="noopener">8:13</a><span>Overview of Included Libraries (Manager, Flash Attention, DeepSpeed, Triton)</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=555s" target="_blank" rel="noopener">9:15</a><span>Using Sage Attention vs. xFormers for Optimal Performance</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=582s" target="_blank" rel="noopener">9:42</a><span>Connecting to the Live ComfyUI Web Interface</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=627s" target="_blank" rel="noopener">10:27</a><span>Introducing the Unified Model Downloader for ComfyUI &amp; SwarmUI</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=661s" target="_blank" rel="noopener">11:01</a><span>Running the Model Downloader and Configuring the Download Path</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=703s" target="_blank" rel="noopener">11:43</a><span>Downloading FLUX Models for a ComfyUI Image Generation Test</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=802s" target="_blank" rel="noopener">13:22</a><span>Configuring the ComfyUI Workflow with Newly Downloaded FLUX Models</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=901s" target="_blank" rel="noopener">15:01</a><span>First Image Generation Test: Analyzing the Incredible Speed</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=953s" target="_blank" rel="noopener">15:53</a><span>Terminating ComfyUI and Preparing for SwarmUI Installation</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=985s" target="_blank" rel="noopener">16:25</a><span>Installing SwarmUI and Setting it Up via the Cloudflared Link</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1010s" target="_blank" rel="noopener">16:50</a><span>How to Configure SwarmUI to Use ComfyUI as a Self-Starting Backend</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1070s" target="_blank" rel="noopener">17:50</a><span>Downloading Wan 2.1 Video Generation Models with the Downloader</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1162s" target="_blank" rel="noopener">19:22</a><span>Importing Presets and Setting up a Wan 2.1 Video Generation in SwarmUI</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1221s" target="_blank" rel="noopener">20:21</a><span>First Video Generation Test with Wan 2.1 (GGUF Version)</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1286s" target="_blank" rel="noopener">21:26</a><span>Analyzing GGUF Performance and Deciding to Test the FP16 Model</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1374s" target="_blank" rel="noopener">22:54</a><span>Downloading the FP16 Wan 2.1 Model for a Performance Comparison</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1441s" target="_blank" rel="noopener">24:01</a><span>Installing Extra Features like RIFE Frame Interpolation</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1481s" target="_blank" rel="noopener">24:41</a><span>Re-configuring SwarmUI to Use the FP16 Model with 16-bit Precision</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1552s" target="_blank" rel="noopener">25:52</a><span>Analyzing FP16 Performance and VRAM Usage (57GB)</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1588s" target="_blank" rel="noopener">26:28</a><span>Final Experiment: Using the Official Wan 2.1 Preset for Best Results</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=R02kPf9Y3_w&amp;t=1648s" target="_blank" rel="noopener">27:28</a><span>Final Results, Conclusion, and How to Get Further Help</span></li></ul></div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><h2>Resources &amp; Links</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.9rem"><li><a href="https://www.youtube.com/watch?v=R02kPf9Y3_w" target="_blank" rel="noopener">Watch Original Video on YouTube</a></li><li><a href="https://www.patreon.com/posts/Advanced-ComfyUI-1-Click-Installer-105023709" target="_blank" rel="noopener">1-Click Installers &amp; Presets on Patreon</a></li><li><a href="https://furkangozukara.com/apps/comfyui-swarmui-on-runpod-tutorial-1-click-setup-with-rtx-5000-gpus/" target="_blank" rel="noopener">Official Source Guide on furkangozukara.com</a></li><li><a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388" target="_blank" rel="noopener">SECourses Discord Community</a></li><li><a href="https://www.patreon.com/posts/SwarmUI-Installer-AI-Videos-Downloader-114517862" target="_blank" rel="noopener">https://www.patreon.com/posts/SwarmUI-Installer-AI-Videos-Downloader-1</a></li><li><a href="https://youtu.be/X5WVZ0NMaTg" target="_blank" rel="noopener">https://youtu.be/X5WVZ0NMaTg</a></li><li><a href="https://youtu.be/1rAwZv0hEcU" target="_blank" rel="noopener">https://youtu.be/1rAwZv0hEcU</a></li><li><a href="https://youtu.be/fTzlQ0tjxj0" target="_blank" rel="noopener">https://youtu.be/fTzlQ0tjxj0</a></li><li><a href="https://youtu.be/HKX8_F1Er_w" target="_blank" rel="noopener">https://youtu.be/HKX8_F1Er_w</a></li></ul></div>
+      <div class="panel"><h2>More in AI Image &amp; ComfyUI</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.88rem"><li><a href="../../tutorials/ideogram-4-6-full-setup-guide-for-comfyui-and-swarmui-models-pre-hgkh8ggmx_y/">Ideogram 4.6 Full Setup Guide for ComfyUI and SwarmUI: Models, Presets and Your First Image</a></li><li><a href="../../tutorials/blurry-faces-in-wide-shots-swarmui-auto-segment-redraws-only-the-w2rznjghjlq/">Blurry Faces in Wide Shots? SwarmUI Auto Segment Redraws Only the Faces</a></li><li><a href="../../tutorials/build-a-display-cabinet-from-10-photos-with-flux-3-klein-comfyui-levo7hjiyry/">Build a Display Cabinet from 10 Photos with FLUX 3 Klein (ComfyUI)</a></li><li><a href="../../tutorials/what-too-much-cfg-does-to-your-image-cfg-3-7-and-12-on-one-seed--rndswa5mgs/">What Too Much CFG Does to Your Image: CFG 3, 7 and 12 on One Seed in SwarmUI</a></li><li><a href="../../tutorials/product-place-and-style-merge-3-references-into-one-ad-with-flux-osod_7dpaog/">Product, Place and Style: Merge 3 References into One Ad with FLUX 3 Klein</a></li><li><a href="../../tutorials/what-one-swarmui-preset-click-really-sets-and-which-preset-to-us-yg3v55y_f8w/">What One SwarmUI Preset Click Really Sets, and Which Preset to Use for Each Job</a></li></ul></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <strong>SECourses by Dr. Furkan Gözükara</strong> · Mirror Hub &amp; Tutorial Index ·
+  <a href="https://www.youtube.com/@SECourses">YouTube (@SECourses)</a> ·
+  <a href="https://www.patreon.com/SECourses">Patreon 1-Click Installers</a> ·
+  <a href="https://furkangozukara.com/">Official Site (furkangozukara.com)</a> ·
+  <a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388">Discord</a> ·
+  <a href="https://t.me/SECoursesOfficial">Telegram</a>
+</div></footer>
+</body></html>

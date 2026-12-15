@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The User Waited 9s, Yet the API Took 125ms: Why? | Software Engineering Full Course, Lecture 11 | SECourses</title>
+<meta name="description" content="Lecture 11 of the Software Engineering course. In Campus Rooms, a fictional room-booking service, release A-101 is live and every top-line check looks green (HTTP…">
+<link rel="canonical" href="https://furkangozukara.github.io/secourses-hub/tutorials/the-user-waited-9s-yet-the-api-took-125ms-why-software-engineeri-l2al8b6fgvg/">
+<link rel="alternate" type="application/rss+xml" title="SECourses Tutorials RSS" href="https://furkangozukara.github.io/secourses-hub/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The User Waited 9s, Yet the API Took 125ms: Why? | Software Engineering Full Course, Lecture 11 | SECourses">
+<meta property="og:description" content="Lecture 11 of the Software Engineering course. In Campus Rooms, a fictional room-booking service, release A-101 is live and every top-line check looks green (HTTP…">
+<meta property="og:image" content="https://i.ytimg.com/vi/L2aL8b6fGvg/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--card2:#172033;--border:#24314a;--txt:#e8eefc;--muted:#9fb0d0;--accent:#4f8cff;--accent2:#ff5c39;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:#7cb0ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--txt)}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem}
+.navlinks a{color:var(--muted);font-weight:600}.navlinks a:hover{color:#fff}
+.hero{padding:36px 0 24px;border-bottom:1px solid var(--border);background:radial-gradient(circle at top right,rgba(79,140,255,.15),transparent 55%)}
+.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2}
+.hero p{margin:0 0 18px;color:var(--muted);max-width:780px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid var(--border);background:var(--card2);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.btn-yt{background:#dc2626;border-color:#dc2626}.btn-pt{background:#f97316;border-color:#f97316}.btn-site{background:var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 16px;align-items:center}
+.search{flex:1;min-width:240px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.96rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.84rem;font-weight:600}
+.chip.active,.chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:#3a517d}
+.thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:#090d14;display:block}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:.78rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--card2);padding:2px 8px;border-radius:6px;color:#b9cef7;font-weight:600}
+.card h3{margin:0;font-size:1rem;line-height:1.35}.card h3 a{color:#fff}
+.card p{margin:0;color:var(--muted);font-size:.86rem;flex:1}
+.card-links{display:flex;gap:10px;font-size:.82rem;font-weight:700;padding-top:6px;border-top:1px solid var(--border)}
+.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;border:1px solid var(--border);background:#000;margin:18px 0}
+.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:22px 0 48px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:1.15rem}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.9rem}
+.chapters li{display:flex;gap:10px;padding:5px 8px;border-radius:8px;background:var(--card2)}
+.ts{font-family:ui-monospace,monospace;color:#7cb0ff;font-weight:700;white-space:nowrap}
+.about-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:26px 0}
+.about-box img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.86rem;margin-top:40px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "The User Waited 9s, Yet the API Took 125ms: Why? | Software Engineering Full Course, Lecture 11", "description": "Lecture 11 of the Software Engineering course. In Campus Rooms, a fictional room-booking service, release A-101 is live and every top-line check looks green (HTTP…", "thumbnailUrl": ["https://i.ytimg.com/vi/L2aL8b6fGvg/maxresdefault.jpg"], "uploadDate": "2026-12-04", "duration": "PT30M8S", "embedUrl": "https://www.youtube-nocookie.com/embed/L2aL8b6fGvg", "contentUrl": "https://www.youtube.com/watch?v=L2aL8b6fGvg", "author": {"@type": "Person", "name": "Dr. Furkan Gözükara", "url": "https://furkangozukara.com/"}}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="../../index.html"><img src="../../assets/secourses-avatar.jpg" alt="SECourses"><span>SECourses Hub</span></a>
+  <nav class="navlinks">
+    <a href="../../index.html">All Tutorials</a>
+    <a href="../../courses/index.html">7 Full Courses</a>
+    <a href="https://furkangozukara.com/" target="_blank" rel="noopener">furkangozukara.com</a>
+    <a href="https://www.youtube.com/@SECourses" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">Patreon</a>
+    <a href="https://t.me/SECoursesOfficial" target="_blank" rel="noopener">Telegram</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div style="padding-top:20px;font-size:.86rem;color:var(--muted)"><a href="../../index.html">All Tutorials</a> / <span>Software Eng &amp; CS</span></div>
+  <h1 style="margin:10px 0 8px;font-size:clamp(1.4rem,2.6vw,2rem)">The User Waited 9s, Yet the API Took 125ms: Why? | Software Engineering Full Course, Lecture 11</h1>
+  <div class="meta"><span class="badge">Software Eng &amp; CS</span><span>Published 2026-12-04</span><span>Duration 30:08</span><span>By Dr. Furkan Gözükara (SECourses)</span></div>
+  <div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/L2aL8b6fGvg" title="The User Waited 9s, Yet the API Took 125ms: Why? | Software Engineering Full Course, Lecture 11" loading="lazy" allowfullscreen></iframe></div>
+  <div class="cta-row">
+    <a class="btn btn-yt" href="https://www.youtube.com/watch?v=L2aL8b6fGvg" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <a class="btn btn-pt" href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">⚡ 1-Click Installers &amp; Presets (Patreon)</a>
+    <a class="btn btn-site" href="https://furkangozukara.com/videos/the-user-waited-9s-yet-the-api-took-125ms-why-software-engineering/" target="_blank" rel="noopener">🌐 Source Page on furkangozukara.com</a>
+  </div>
+  <div class="two-col">
+    <div><div class="panel"><h2>Chapters (32)</h2><ul class="chapters"><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=0s" target="_blank" rel="noopener">0:00</a><span>Ari waited 2.4 seconds while top-line checks looked green</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=56s" target="_blank" rel="noopener">0:56</a><span>Three diagnostic questions the green summary hides</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=91s" target="_blank" rel="noopener">1:31</a><span>Outcomes, Week 10 carryover, and Q-01 vs Q-02 promises</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=173s" target="_blank" rel="noopener">2:53</a><span>Scene 1: A successful status code is not the promise</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=222s" target="_blank" rel="noopener">3:42</a><span>Timely conflict rejection counts as a good event</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=248s" target="_blank" rel="noopener">4:08</a><span>Fast wrong confirmation and slow response are bad events</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=272s" target="_blank" rel="noopener">4:32</a><span>Excluding health checks and computing the 7-day 98% SLI</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=311s" target="_blank" rel="noopener">5:11</a><span>Error budget of 10 events and burn rate of 2</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=378s" target="_blank" rel="noopener">6:18</a><span>Scene 2: The average hides uneven latency experience</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=416s" target="_blank" rel="noopener">6:56</a><span>Datasets A and B share a 200 ms average</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=463s" target="_blank" rel="noopener">7:43</a><span>Nearest-rank p95 separates 200 ms from 1,100 ms</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=529s" target="_blank" rel="noopener">8:49</a><span>Scene 3: Each telemetry signal answers a different question</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=572s" target="_blank" rel="noopener">9:32</a><span>Correlating metric, trace, and redacted log on req-7f3a</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=628s" target="_blank" rel="noopener">10:28</a><span>User waited 9 seconds: off-path email vs 125 ms booking</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=697s" target="_blank" rel="noopener">11:37</a><span>Scene 4: Predict distinguishing observations before fixing</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=739s" target="_blank" rel="noopener">12:19</a><span>Ruling out identity failure; traces vs code profiles</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=790s" target="_blank" rel="noopener">13:10</a><span>Missing traces and absent logs leave causes open</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=843s" target="_blank" rel="noopener">14:03</a><span>Qualitative full scan vs index lookup trade-offs</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=911s" target="_blank" rel="noopener">15:11</a><span>Scene 5: Retries amplify pressure on failing dependencies</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=951s" target="_blank" rel="noopener">15:51</a><span>Naive retries: peak queue 7 and 7 duplicate effects</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1036s" target="_blank" rel="noopener">17:16</a><span>Bounded retries, backoff, circuit breaker, and operation keys</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1118s" target="_blank" rel="noopener">18:38</a><span>Scene 6: Restoring service vs explaining the cause</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1160s" target="_blank" rel="noopener">19:20</a><span>Six incident stages, explicit roles, and safe exposure rollback</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1203s" target="_blank" rel="noopener">20:03</a><span>Rollback blocked by 300 records: graceful degradation</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1268s" target="_blank" rel="noopener">21:08</a><span>Scene 7: Actionable alerts vs noisy CPU thresholds</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1318s" target="_blank" rel="noopener">21:58</a><span>Two CPU vs Q-02 counterexamples: false urgency and silence</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1374s" target="_blank" rel="noopener">22:54</a><span>Fresh vs observed burn-rate windows and multi-window urgency</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1439s" target="_blank" rel="noopener">23:59</a><span>Scene 8: Blame-free causal timeline and facts vs hypotheses</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1511s" target="_blank" rel="noopener">25:11</a><span>Replacing vague slogans with owned, verifiable follow-ups</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1574s" target="_blank" rel="noopener">26:14</a><span>Eight principles for reliable, observable systems</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1622s" target="_blank" rel="noopener">27:02</a><span>Six closing checks including fast incomplete batch transfer</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=L2aL8b6fGvg&amp;t=1719s" target="_blank" rel="noopener">28:39</a><span>Week 12 handoff, dated 2026 tools, and primary sources</span></li></ul></div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><h2>Resources &amp; Links</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.9rem"><li><a href="https://www.youtube.com/watch?v=L2aL8b6fGvg" target="_blank" rel="noopener">Watch Original Video on YouTube</a></li><li><a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">1-Click Installers &amp; Presets on Patreon</a></li><li><a href="https://furkangozukara.com/videos/the-user-waited-9s-yet-the-api-took-125ms-why-software-engineering/" target="_blank" rel="noopener">Official Source Guide on furkangozukara.com</a></li><li><a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388" target="_blank" rel="noopener">SECourses Discord Community</a></li><li><a href="https://discord.com/servers/software-engineering-courses-secourses-772774097734074388" target="_blank" rel="noopener">https://discord.com/servers/software-engineering-courses-secourses-772</a></li></ul></div>
+      <div class="panel"><h2>More in Software Eng &amp; CS</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.88rem"><li><a href="../../tutorials/expand-migrate-contract-safely-rename-stored-data-software-engin-ew8_gvxf5py/">Expand, Migrate, Contract: Safely Rename Stored Data | Software Engineering Full Course, Lecture 12</a></li><li><a href="../../tutorials/roll-back-to-v1-it-can-t-read-the-300-new-records-software-engin-jy5ktb31evo/">Roll Back to v1? It Can&#x27;t Read the 300 New Records | Software Engineering Full Course, Lecture 10</a></li><li><a href="../../tutorials/hiding-the-cancel-button-doesn-t-protect-the-booking-software-en-yeg1hojpsn4/">Hiding the Cancel Button Doesn&#x27;t Protect the Booking | Software Engineering Full Course, Lecture 9</a></li><li><a href="../../tutorials/the-mutant-survived-and-every-check-passed-software-engineering-f6rv0zsmmbs/">The Mutant Survived and Every Check Passed | Software Engineering Full Course, Lecture 8</a></li><li><a href="../../tutorials/all-checks-pass-is-the-change-ready-to-merge-software-engineerin-6acc7ueilo0/">All Checks Pass. Is the Change Ready to Merge? | Software Engineering Full Course, Lecture 7</a></li><li><a href="../../tutorials/monolith-or-microservices-follow-one-lost-answer-software-engine-r3lqeva-vty/">Monolith or Microservices? Follow One Lost Answer | Software Engineering Full Course, Lecture 6</a></li></ul></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <strong>SECourses by Dr. Furkan Gözükara</strong> · Mirror Hub &amp; Tutorial Index ·
+  <a href="https://www.youtube.com/@SECourses">YouTube (@SECourses)</a> ·
+  <a href="https://www.patreon.com/SECourses">Patreon 1-Click Installers</a> ·
+  <a href="https://furkangozukara.com/">Official Site (furkangozukara.com)</a> ·
+  <a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388">Discord</a> ·
+  <a href="https://t.me/SECoursesOfficial">Telegram</a>
+</div></footer>
+</body></html>

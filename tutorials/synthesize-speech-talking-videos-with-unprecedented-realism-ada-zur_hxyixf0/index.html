@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synthesize Speech &amp; Talking Videos with Unprecedented Realism: Ada-TTA Unveiled! This is DeepFake+++ | SECourses</title>
+<meta name="description" content="Given only a few-minute-long video of a person speaking with the audio track as the training data and arbitrary texts as the driving input, the authors aim to…">
+<link rel="canonical" href="https://furkangozukara.github.io/secourses-hub/tutorials/synthesize-speech-talking-videos-with-unprecedented-realism-ada-zur_hxyixf0/">
+<link rel="alternate" type="application/rss+xml" title="SECourses Tutorials RSS" href="https://furkangozukara.github.io/secourses-hub/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Synthesize Speech &amp; Talking Videos with Unprecedented Realism: Ada-TTA Unveiled! This is DeepFake+++ | SECourses">
+<meta property="og:description" content="Given only a few-minute-long video of a person speaking with the audio track as the training data and arbitrary texts as the driving input, the authors aim to…">
+<meta property="og:image" content="https://i.ytimg.com/vi/ZuR_hxYIXF0/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--card2:#172033;--border:#24314a;--txt:#e8eefc;--muted:#9fb0d0;--accent:#4f8cff;--accent2:#ff5c39;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:#7cb0ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--txt)}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem}
+.navlinks a{color:var(--muted);font-weight:600}.navlinks a:hover{color:#fff}
+.hero{padding:36px 0 24px;border-bottom:1px solid var(--border);background:radial-gradient(circle at top right,rgba(79,140,255,.15),transparent 55%)}
+.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2}
+.hero p{margin:0 0 18px;color:var(--muted);max-width:780px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid var(--border);background:var(--card2);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.btn-yt{background:#dc2626;border-color:#dc2626}.btn-pt{background:#f97316;border-color:#f97316}.btn-site{background:var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 16px;align-items:center}
+.search{flex:1;min-width:240px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.96rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.84rem;font-weight:600}
+.chip.active,.chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:#3a517d}
+.thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:#090d14;display:block}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:.78rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--card2);padding:2px 8px;border-radius:6px;color:#b9cef7;font-weight:600}
+.card h3{margin:0;font-size:1rem;line-height:1.35}.card h3 a{color:#fff}
+.card p{margin:0;color:var(--muted);font-size:.86rem;flex:1}
+.card-links{display:flex;gap:10px;font-size:.82rem;font-weight:700;padding-top:6px;border-top:1px solid var(--border)}
+.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;border:1px solid var(--border);background:#000;margin:18px 0}
+.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:22px 0 48px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:1.15rem}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.9rem}
+.chapters li{display:flex;gap:10px;padding:5px 8px;border-radius:8px;background:var(--card2)}
+.ts{font-family:ui-monospace,monospace;color:#7cb0ff;font-weight:700;white-space:nowrap}
+.about-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:26px 0}
+.about-box img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.86rem;margin-top:40px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Synthesize Speech & Talking Videos with Unprecedented Realism: Ada-TTA Unveiled! This is DeepFake+++", "description": "Given only a few-minute-long video of a person speaking with the audio track as the training data and arbitrary texts as the driving input, the authors aim to…", "thumbnailUrl": ["https://i.ytimg.com/vi/ZuR_hxYIXF0/maxresdefault.jpg"], "uploadDate": "2023-06-07", "duration": "PT2M20S", "embedUrl": "https://www.youtube-nocookie.com/embed/ZuR_hxYIXF0", "contentUrl": "https://www.youtube.com/watch?v=ZuR_hxYIXF0", "author": {"@type": "Person", "name": "Dr. Furkan Gözükara", "url": "https://furkangozukara.com/"}}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="../../index.html"><img src="../../assets/secourses-avatar.jpg" alt="SECourses"><span>SECourses Hub</span></a>
+  <nav class="navlinks">
+    <a href="../../index.html">All Tutorials</a>
+    <a href="../../courses/index.html">7 Full Courses</a>
+    <a href="https://furkangozukara.com/" target="_blank" rel="noopener">furkangozukara.com</a>
+    <a href="https://www.youtube.com/@SECourses" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">Patreon</a>
+    <a href="https://t.me/SECoursesOfficial" target="_blank" rel="noopener">Telegram</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div style="padding-top:20px;font-size:.86rem;color:var(--muted)"><a href="../../index.html">All Tutorials</a> / <span>AI Video Generation</span></div>
+  <h1 style="margin:10px 0 8px;font-size:clamp(1.4rem,2.6vw,2rem)">Synthesize Speech &amp; Talking Videos with Unprecedented Realism: Ada-TTA Unveiled! This is DeepFake+++</h1>
+  <div class="meta"><span class="badge">AI Video Generation</span><span>Published 2023-06-07</span><span>Duration 2:20</span><span>By Dr. Furkan Gözükara (SECourses)</span></div>
+  <div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/ZuR_hxYIXF0" title="Synthesize Speech &amp; Talking Videos with Unprecedented Realism: Ada-TTA Unveiled! This is DeepFake+++" loading="lazy" allowfullscreen></iframe></div>
+  <div class="cta-row">
+    <a class="btn btn-yt" href="https://www.youtube.com/watch?v=ZuR_hxYIXF0" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <a class="btn btn-pt" href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">⚡ 1-Click Installers &amp; Presets (Patreon)</a>
+    <a class="btn btn-site" href="https://furkangozukara.com/" target="_blank" rel="noopener">🌐 Source Page on furkangozukara.com</a>
+  </div>
+  <div class="two-col">
+    <div><div class="panel"><h2>Overview</h2><p>Given only a few-minute-long video of a person speaking with the audio track as the training data and arbitrary texts as the driving input, the authors aim to synthesize high-quality talking portrait videos corresponding to the input text. This task has broad application prospects in the digital human industry but has not been technically achieved yet due to two challenges: (1) It is challenging to mimic the timbre from out-of-domain audio for a traditional multi-speaker Text-to-Speech system. (2) It is hard to render high-fidelity and lip-synchronized talking avatars with limited training…</p></div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><h2>Resources &amp; Links</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.9rem"><li><a href="https://www.youtube.com/watch?v=ZuR_hxYIXF0" target="_blank" rel="noopener">Watch Original Video on YouTube</a></li><li><a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">1-Click Installers &amp; Presets on Patreon</a></li><li><a href="https://furkangozukara.com/" target="_blank" rel="noopener">Official Source Guide on furkangozukara.com</a></li><li><a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388" target="_blank" rel="noopener">SECourses Discord Community</a></li><li><a href="https://arxiv.org/abs/2306.03504" target="_blank" rel="noopener">https://arxiv.org/abs/2306.03504</a></li><li><a href="https://bit.ly/SECoursesDiscord" target="_blank" rel="noopener">https://bit.ly/SECoursesDiscord</a></li><li><a href="https://www.youtube.com/playlist?list=PL_pbwdIyffsnkay6X91BWb9rrfLATUMr3" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PL_pbwdIyffsnkay6X91BWb9rrfLATUM</a></li><li><a href="https://www.youtube.com/playlist?list=PL_pbwdIyffsmclLl0O144nQRnezKlNdx3" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PL_pbwdIyffsmclLl0O144nQRnezKlNd</a></li></ul></div>
+      <div class="panel"><h2>More in AI Video Generation</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.88rem"><li><a href="../../tutorials/ai-video-for-ad-makers-shoot-takes-fix-fast-action-add-voices-wi-eutjjip_21m/">AI Video for Ad Makers: Shoot Takes, Fix Fast Action, Add Voices With MiniMax H3</a></li><li><a href="../../tutorials/every-word-in-sync-as-long-as-your-audio-vidu-s3-avatar-mini-tal-kzvvg2okkqi/">Every Word in Sync, as Long as Your Audio: Vidu S3 Avatar Mini Talking Photo Preset</a></li><li><a href="../../tutorials/tela-c-cuda-engine-minimax-h3-up-to-2x-faster-for-text-to-video-djv29ewbbag/">Tela C++/CUDA Engine: MiniMax H3 Up to 2x Faster for Text to Video, Image to Video and Avatars</a></li><li><a href="../../tutorials/generative-ai-full-course-lecture-11-four-characters-three-voice-wzfrqnxbqf0/">Generative AI Full Course - Lecture 11: Four Characters, Three Voices, One AI Video - MiniMax H3</a></li><li><a href="../../tutorials/recast-a-tv-scene-in-1080p-original-sound-kept-viggle-remake-cha-lc_1tqv6m4k/">Recast a TV Scene in 1080p, Original Sound Kept: Viggle Remake Character Swap in ComfyUI and SwarmUI</a></li><li><a href="../../tutorials/generative-ai-full-course-lecture-10-ai-video-on-your-own-pc-loc-zbultqw81qk/">Generative AI Full Course - Lecture 10: AI Video on Your Own PC - Local Video Models in ComfyUI</a></li></ul></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <strong>SECourses by Dr. Furkan Gözükara</strong> · Mirror Hub &amp; Tutorial Index ·
+  <a href="https://www.youtube.com/@SECourses">YouTube (@SECourses)</a> ·
+  <a href="https://www.patreon.com/SECourses">Patreon 1-Click Installers</a> ·
+  <a href="https://furkangozukara.com/">Official Site (furkangozukara.com)</a> ·
+  <a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388">Discord</a> ·
+  <a href="https://t.me/SECoursesOfficial">Telegram</a>
+</div></footer>
+</body></html>

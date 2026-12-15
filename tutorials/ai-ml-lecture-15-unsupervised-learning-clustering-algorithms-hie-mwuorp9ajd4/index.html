@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#AI &amp; #ML Lecture 15: Unsupervised Learning, Clustering Algorithms, Hierarchical Clustering, K-Means | SECourses</title>
+<meta name="description" content="#ArtificialIntelligence #MachineLearning #Software #Engineering #Course Hello everyone. My name is Furkan Gözükara, and I am a Computer Engineer Ph.D. Assistant…">
+<link rel="canonical" href="https://furkangozukara.github.io/secourses-hub/tutorials/ai-ml-lecture-15-unsupervised-learning-clustering-algorithms-hie-mwuorp9ajd4/">
+<link rel="alternate" type="application/rss+xml" title="SECourses Tutorials RSS" href="https://furkangozukara.github.io/secourses-hub/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="#AI &amp; #ML Lecture 15: Unsupervised Learning, Clustering Algorithms, Hierarchical Clustering, K-Means | SECourses">
+<meta property="og:description" content="#ArtificialIntelligence #MachineLearning #Software #Engineering #Course Hello everyone. My name is Furkan Gözükara, and I am a Computer Engineer Ph.D. Assistant…">
+<meta property="og:image" content="https://i.ytimg.com/vi/mwUoRp9aJd4/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--card2:#172033;--border:#24314a;--txt:#e8eefc;--muted:#9fb0d0;--accent:#4f8cff;--accent2:#ff5c39;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:#7cb0ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--txt)}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem}
+.navlinks a{color:var(--muted);font-weight:600}.navlinks a:hover{color:#fff}
+.hero{padding:36px 0 24px;border-bottom:1px solid var(--border);background:radial-gradient(circle at top right,rgba(79,140,255,.15),transparent 55%)}
+.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2}
+.hero p{margin:0 0 18px;color:var(--muted);max-width:780px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid var(--border);background:var(--card2);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.btn-yt{background:#dc2626;border-color:#dc2626}.btn-pt{background:#f97316;border-color:#f97316}.btn-site{background:var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 16px;align-items:center}
+.search{flex:1;min-width:240px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.96rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.84rem;font-weight:600}
+.chip.active,.chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:#3a517d}
+.thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:#090d14;display:block}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:.78rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--card2);padding:2px 8px;border-radius:6px;color:#b9cef7;font-weight:600}
+.card h3{margin:0;font-size:1rem;line-height:1.35}.card h3 a{color:#fff}
+.card p{margin:0;color:var(--muted);font-size:.86rem;flex:1}
+.card-links{display:flex;gap:10px;font-size:.82rem;font-weight:700;padding-top:6px;border-top:1px solid var(--border)}
+.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;border:1px solid var(--border);background:#000;margin:18px 0}
+.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:22px 0 48px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:1.15rem}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.9rem}
+.chapters li{display:flex;gap:10px;padding:5px 8px;border-radius:8px;background:var(--card2)}
+.ts{font-family:ui-monospace,monospace;color:#7cb0ff;font-weight:700;white-space:nowrap}
+.about-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:26px 0}
+.about-box img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.86rem;margin-top:40px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "#AI & #ML Lecture 15: Unsupervised Learning, Clustering Algorithms, Hierarchical Clustering, K-Means", "description": "#ArtificialIntelligence #MachineLearning #Software #Engineering #Course Hello everyone. My name is Furkan Gözükara, and I am a Computer Engineer Ph.D. Assistant…", "thumbnailUrl": ["https://i.ytimg.com/vi/mwUoRp9aJd4/maxresdefault.jpg"], "uploadDate": "2021-01-16", "duration": "PT1H46M25S", "embedUrl": "https://www.youtube-nocookie.com/embed/mwUoRp9aJd4", "contentUrl": "https://www.youtube.com/watch?v=mwUoRp9aJd4", "author": {"@type": "Person", "name": "Dr. Furkan Gözükara", "url": "https://furkangozukara.com/"}}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="../../index.html"><img src="../../assets/secourses-avatar.jpg" alt="SECourses"><span>SECourses Hub</span></a>
+  <nav class="navlinks">
+    <a href="../../index.html">All Tutorials</a>
+    <a href="../../courses/index.html">7 Full Courses</a>
+    <a href="https://furkangozukara.com/" target="_blank" rel="noopener">furkangozukara.com</a>
+    <a href="https://www.youtube.com/@SECourses" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">Patreon</a>
+    <a href="https://t.me/SECoursesOfficial" target="_blank" rel="noopener">Telegram</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div style="padding-top:20px;font-size:.86rem;color:var(--muted)"><a href="../../index.html">All Tutorials</a> / <span>Software Eng &amp; CS</span></div>
+  <h1 style="margin:10px 0 8px;font-size:clamp(1.4rem,2.6vw,2rem)">#AI &amp; #ML Lecture 15: Unsupervised Learning, Clustering Algorithms, Hierarchical Clustering, K-Means</h1>
+  <div class="meta"><span class="badge">Software Eng &amp; CS</span><span>Published 2021-01-16</span><span>Duration 1:46:25</span><span>By Dr. Furkan Gözükara (SECourses)</span></div>
+  <div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/mwUoRp9aJd4" title="#AI &amp; #ML Lecture 15: Unsupervised Learning, Clustering Algorithms, Hierarchical Clustering, K-Means" loading="lazy" allowfullscreen></iframe></div>
+  <div class="cta-row">
+    <a class="btn btn-yt" href="https://www.youtube.com/watch?v=mwUoRp9aJd4" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <a class="btn btn-pt" href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">⚡ 1-Click Installers &amp; Presets (Patreon)</a>
+    <a class="btn btn-site" href="https://furkangozukara.com/videos/ai-ml-lecture-15-unsupervised-learning-clustering-algorithms/" target="_blank" rel="noopener">🌐 Source Page on furkangozukara.com</a>
+  </div>
+  <div class="two-col">
+    <div><div class="panel"><h2>Chapters (4)</h2><ul class="chapters"><li><a class="ts" href="https://www.youtube.com/watch?v=mwUoRp9aJd4&amp;t=0s" target="_blank" rel="noopener">0:00</a><span>&lt;Untitled Chapter 1&gt;</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=mwUoRp9aJd4&amp;t=6s" target="_blank" rel="noopener">0:06</a><span>Lecture 15 Unsupervised Learning</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=mwUoRp9aJd4&amp;t=297s" target="_blank" rel="noopener">4:57</a><span>Unsupervised learning: modeling</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=mwUoRp9aJd4&amp;t=2576s" target="_blank" rel="noopener">42:56</a><span>K-means variations/parameters</span></li></ul></div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><h2>Resources &amp; Links</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.9rem"><li><a href="https://www.youtube.com/watch?v=mwUoRp9aJd4" target="_blank" rel="noopener">Watch Original Video on YouTube</a></li><li><a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">1-Click Installers &amp; Presets on Patreon</a></li><li><a href="https://furkangozukara.com/videos/ai-ml-lecture-15-unsupervised-learning-clustering-algorithms/" target="_blank" rel="noopener">Official Source Guide on furkangozukara.com</a></li><li><a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388" target="_blank" rel="noopener">SECourses Discord Community</a></li><li><a href="https://www.youtube.com/playlist?list=PL_pbwdIyffskVschrADCL6KEnL_nqDtgD" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PL_pbwdIyffskVschrADCL6KEnL_nqDt</a></li><li><a href="https://github.com/FurkanGozukara/CSE419-Artificial-Intelligence-and-Machine-Learning-2020" target="_blank" rel="noopener">https://github.com/FurkanGozukara/CSE419-Artificial-Intelligence-and-M</a></li><li><a href="https://discord.gg/6Mrb8MwteQ" target="_blank" rel="noopener">https://discord.gg/6Mrb8MwteQ</a></li><li><a href="https://youtu.be/AEwPtYiLvsQ" target="_blank" rel="noopener">https://youtu.be/AEwPtYiLvsQ</a></li><li><a href="https://www.youtube.com/playlist?list=PL_pbwdIyffskoSXySh0MdiayPJsBZ7m2o" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PL_pbwdIyffskoSXySh0MdiayPJsBZ7m</a></li><li><a href="https://www.youtube.com/playlist?list=PL_pbwdIyffsnH3XJb66FDIHh1yHwWC26I" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PL_pbwdIyffsnH3XJb66FDIHh1yHwWC2</a></li></ul></div>
+      <div class="panel"><h2>More in Software Eng &amp; CS</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.88rem"><li><a href="../../tutorials/expand-migrate-contract-safely-rename-stored-data-software-engin-ew8_gvxf5py/">Expand, Migrate, Contract: Safely Rename Stored Data | Software Engineering Full Course, Lecture 12</a></li><li><a href="../../tutorials/the-user-waited-9s-yet-the-api-took-125ms-why-software-engineeri-l2al8b6fgvg/">The User Waited 9s, Yet the API Took 125ms: Why? | Software Engineering Full Course, Lecture 11</a></li><li><a href="../../tutorials/roll-back-to-v1-it-can-t-read-the-300-new-records-software-engin-jy5ktb31evo/">Roll Back to v1? It Can&#x27;t Read the 300 New Records | Software Engineering Full Course, Lecture 10</a></li><li><a href="../../tutorials/hiding-the-cancel-button-doesn-t-protect-the-booking-software-en-yeg1hojpsn4/">Hiding the Cancel Button Doesn&#x27;t Protect the Booking | Software Engineering Full Course, Lecture 9</a></li><li><a href="../../tutorials/the-mutant-survived-and-every-check-passed-software-engineering-f6rv0zsmmbs/">The Mutant Survived and Every Check Passed | Software Engineering Full Course, Lecture 8</a></li><li><a href="../../tutorials/all-checks-pass-is-the-change-ready-to-merge-software-engineerin-6acc7ueilo0/">All Checks Pass. Is the Change Ready to Merge? | Software Engineering Full Course, Lecture 7</a></li></ul></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <strong>SECourses by Dr. Furkan Gözükara</strong> · Mirror Hub &amp; Tutorial Index ·
+  <a href="https://www.youtube.com/@SECourses">YouTube (@SECourses)</a> ·
+  <a href="https://www.patreon.com/SECourses">Patreon 1-Click Installers</a> ·
+  <a href="https://furkangozukara.com/">Official Site (furkangozukara.com)</a> ·
+  <a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388">Discord</a> ·
+  <a href="https://t.me/SECoursesOfficial">Telegram</a>
+</div></footer>
+</body></html>

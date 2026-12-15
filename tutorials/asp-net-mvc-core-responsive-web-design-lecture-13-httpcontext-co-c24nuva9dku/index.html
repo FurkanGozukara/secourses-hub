@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASP.NET - MVC - Core - Responsive Web Design - Lecture 13: HttpContext, Cookies, Session, Caching | SECourses</title>
+<meta name="description" content="#SoftwareDevelopment #Software #Engineering #CSharp #Coding #Course">
+<link rel="canonical" href="https://furkangozukara.github.io/secourses-hub/tutorials/asp-net-mvc-core-responsive-web-design-lecture-13-httpcontext-co-c24nuva9dku/">
+<link rel="alternate" type="application/rss+xml" title="SECourses Tutorials RSS" href="https://furkangozukara.github.io/secourses-hub/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ASP.NET - MVC - Core - Responsive Web Design - Lecture 13: HttpContext, Cookies, Session, Caching | SECourses">
+<meta property="og:description" content="#SoftwareDevelopment #Software #Engineering #CSharp #Coding #Course">
+<meta property="og:image" content="https://i.ytimg.com/vi/C24nuva9dkU/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--card2:#172033;--border:#24314a;--txt:#e8eefc;--muted:#9fb0d0;--accent:#4f8cff;--accent2:#ff5c39;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:#7cb0ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--txt)}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem}
+.navlinks a{color:var(--muted);font-weight:600}.navlinks a:hover{color:#fff}
+.hero{padding:36px 0 24px;border-bottom:1px solid var(--border);background:radial-gradient(circle at top right,rgba(79,140,255,.15),transparent 55%)}
+.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2}
+.hero p{margin:0 0 18px;color:var(--muted);max-width:780px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid var(--border);background:var(--card2);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.btn-yt{background:#dc2626;border-color:#dc2626}.btn-pt{background:#f97316;border-color:#f97316}.btn-site{background:var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 16px;align-items:center}
+.search{flex:1;min-width:240px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.96rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.84rem;font-weight:600}
+.chip.active,.chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:#3a517d}
+.thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:#090d14;display:block}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:.78rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--card2);padding:2px 8px;border-radius:6px;color:#b9cef7;font-weight:600}
+.card h3{margin:0;font-size:1rem;line-height:1.35}.card h3 a{color:#fff}
+.card p{margin:0;color:var(--muted);font-size:.86rem;flex:1}
+.card-links{display:flex;gap:10px;font-size:.82rem;font-weight:700;padding-top:6px;border-top:1px solid var(--border)}
+.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;border:1px solid var(--border);background:#000;margin:18px 0}
+.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:22px 0 48px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:1.15rem}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.9rem}
+.chapters li{display:flex;gap:10px;padding:5px 8px;border-radius:8px;background:var(--card2)}
+.ts{font-family:ui-monospace,monospace;color:#7cb0ff;font-weight:700;white-space:nowrap}
+.about-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:26px 0}
+.about-box img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.86rem;margin-top:40px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "ASP.NET - MVC - Core - Responsive Web Design - Lecture 13: HttpContext, Cookies, Session, Caching", "description": "#SoftwareDevelopment #Software #Engineering #CSharp #Coding #Course", "thumbnailUrl": ["https://i.ytimg.com/vi/C24nuva9dkU/maxresdefault.jpg"], "uploadDate": "2021-05-27", "duration": "PT2H41M8S", "embedUrl": "https://www.youtube-nocookie.com/embed/C24nuva9dkU", "contentUrl": "https://www.youtube.com/watch?v=C24nuva9dkU", "author": {"@type": "Person", "name": "Dr. Furkan Gözükara", "url": "https://furkangozukara.com/"}}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="../../index.html"><img src="../../assets/secourses-avatar.jpg" alt="SECourses"><span>SECourses Hub</span></a>
+  <nav class="navlinks">
+    <a href="../../index.html">All Tutorials</a>
+    <a href="../../courses/index.html">7 Full Courses</a>
+    <a href="https://furkangozukara.com/" target="_blank" rel="noopener">furkangozukara.com</a>
+    <a href="https://www.youtube.com/@SECourses" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">Patreon</a>
+    <a href="https://t.me/SECoursesOfficial" target="_blank" rel="noopener">Telegram</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div style="padding-top:20px;font-size:.86rem;color:var(--muted)"><a href="../../index.html">All Tutorials</a> / <span>Software Eng &amp; CS</span></div>
+  <h1 style="margin:10px 0 8px;font-size:clamp(1.4rem,2.6vw,2rem)">ASP.NET - MVC - Core - Responsive Web Design - Lecture 13: HttpContext, Cookies, Session, Caching</h1>
+  <div class="meta"><span class="badge">Software Eng &amp; CS</span><span>Published 2021-05-27</span><span>Duration 2:41:08</span><span>By Dr. Furkan Gözükara (SECourses)</span></div>
+  <div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/C24nuva9dkU" title="ASP.NET - MVC - Core - Responsive Web Design - Lecture 13: HttpContext, Cookies, Session, Caching" loading="lazy" allowfullscreen></iframe></div>
+  <div class="cta-row">
+    <a class="btn btn-yt" href="https://www.youtube.com/watch?v=C24nuva9dkU" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <a class="btn btn-pt" href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">⚡ 1-Click Installers &amp; Presets (Patreon)</a>
+    <a class="btn btn-site" href="https://furkangozukara.com/videos/asp-net-mvc-core-responsive-web-design-lecture-13-httpcontext-cookies/" target="_blank" rel="noopener">🌐 Source Page on furkangozukara.com</a>
+  </div>
+  <div class="two-col">
+    <div><div class="panel"><h2>Chapters (31)</h2><ul class="chapters"><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=0s" target="_blank" rel="noopener">0:00</a><span>&lt;Untitled Chapter 1&gt;</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=411s" target="_blank" rel="noopener">6:51</a><span>Query String Get Data</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=447s" target="_blank" rel="noopener">7:27</a><span>Query String</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=559s" target="_blank" rel="noopener">9:19</a><span>Accessing the Query String</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=894s" target="_blank" rel="noopener">14:54</a><span>Verify Model State</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=1556s" target="_blank" rel="noopener">25:56</a><span>Post Request</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=1641s" target="_blank" rel="noopener">27:21</a><span>Bind the Form to a Model</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=1703s" target="_blank" rel="noopener">28:23</a><span>Model Binding</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=1802s" target="_blank" rel="noopener">30:02</a><span>Data Annotations</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=1993s" target="_blank" rel="noopener">33:13</a><span>Styling of Bootstrap</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=3045s" target="_blank" rel="noopener">50:45</a><span>Send a Cookie</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=3086s" target="_blank" rel="noopener">51:26</a><span>Modify Cookie</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=3615s" target="_blank" rel="noopener">1:00:15</a><span>Cookie Options</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=4035s" target="_blank" rel="noopener">1:07:15</a><span>Cookie Options Expires</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=4400s" target="_blank" rel="noopener">1:13:20</a><span>Properties of Cookie Options</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=4480s" target="_blank" rel="noopener">1:14:40</a><span>Essential Cookies</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=4738s" target="_blank" rel="noopener">1:18:58</a><span>Sessions versus Cookies</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=4894s" target="_blank" rel="noopener">1:21:34</a><span>Timeout Duration</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=4925s" target="_blank" rel="noopener">1:22:05</a><span>Asp Net Session State</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=5045s" target="_blank" rel="noopener">1:24:05</a><span>Session State Modes</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=5062s" target="_blank" rel="noopener">1:24:22</a><span>Session State Mode</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=6664s" target="_blank" rel="noopener">1:51:04</a><span>Json Serializer</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=7087s" target="_blank" rel="noopener">1:58:07</a><span>Client-Side Caching and Server-Side Caching</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=7215s" target="_blank" rel="noopener">2:00:15</a><span>Response Cache</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=7448s" target="_blank" rel="noopener">2:04:08</a><span>Enable Response Caching</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=7494s" target="_blank" rel="noopener">2:04:54</a><span>Response Caching</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=7559s" target="_blank" rel="noopener">2:05:59</a><span>Response Compression</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=7674s" target="_blank" rel="noopener">2:07:54</a><span>Caching</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=7995s" target="_blank" rel="noopener">2:13:15</a><span>Output Cache</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=8686s" target="_blank" rel="noopener">2:24:46</a><span>Dependency Injection</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=C24nuva9dkU&amp;t=8822s" target="_blank" rel="noopener">2:27:02</a><span>Memory Cache</span></li></ul></div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><h2>Resources &amp; Links</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.9rem"><li><a href="https://www.youtube.com/watch?v=C24nuva9dkU" target="_blank" rel="noopener">Watch Original Video on YouTube</a></li><li><a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">1-Click Installers &amp; Presets on Patreon</a></li><li><a href="https://furkangozukara.com/videos/asp-net-mvc-core-responsive-web-design-lecture-13-httpcontext-cookies/" target="_blank" rel="noopener">Official Source Guide on furkangozukara.com</a></li><li><a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388" target="_blank" rel="noopener">SECourses Discord Community</a></li><li><a href="https://www.youtube.com/playlist?list=PL_pbwdIyffsnAWtgk4ja3HN3xgMKF7BOE" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PL_pbwdIyffsnAWtgk4ja3HN3xgMKF7B</a></li><li><a href="https://github.com/FurkanGozukara/Responsive-Web-Design-With-ASP.NET-5-and-MVC-Pattern-and-BootStrap-5-2021" target="_blank" rel="noopener">https://github.com/FurkanGozukara/Responsive-Web-Design-With-ASP.NET-5</a></li><li><a href="https://discord.gg/6Mrb8MwteQ" target="_blank" rel="noopener">https://discord.gg/6Mrb8MwteQ</a></li><li><a href="https://youtu.be/AEwPtYiLvsQ" target="_blank" rel="noopener">https://youtu.be/AEwPtYiLvsQ</a></li><li><a href="https://www.youtube.com/playlist?list=PL_pbwdIyffskoSXySh0MdiayPJsBZ7m2o" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PL_pbwdIyffskoSXySh0MdiayPJsBZ7m</a></li><li><a href="https://www.youtube.com/playlist?list=PL_pbwdIyffslHaBdS3RUW26RKzSjkl8m4" target="_blank" rel="noopener">https://www.youtube.com/playlist?list=PL_pbwdIyffslHaBdS3RUW26RKzSjkl8</a></li></ul></div>
+      <div class="panel"><h2>More in Software Eng &amp; CS</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.88rem"><li><a href="../../tutorials/expand-migrate-contract-safely-rename-stored-data-software-engin-ew8_gvxf5py/">Expand, Migrate, Contract: Safely Rename Stored Data | Software Engineering Full Course, Lecture 12</a></li><li><a href="../../tutorials/the-user-waited-9s-yet-the-api-took-125ms-why-software-engineeri-l2al8b6fgvg/">The User Waited 9s, Yet the API Took 125ms: Why? | Software Engineering Full Course, Lecture 11</a></li><li><a href="../../tutorials/roll-back-to-v1-it-can-t-read-the-300-new-records-software-engin-jy5ktb31evo/">Roll Back to v1? It Can&#x27;t Read the 300 New Records | Software Engineering Full Course, Lecture 10</a></li><li><a href="../../tutorials/hiding-the-cancel-button-doesn-t-protect-the-booking-software-en-yeg1hojpsn4/">Hiding the Cancel Button Doesn&#x27;t Protect the Booking | Software Engineering Full Course, Lecture 9</a></li><li><a href="../../tutorials/the-mutant-survived-and-every-check-passed-software-engineering-f6rv0zsmmbs/">The Mutant Survived and Every Check Passed | Software Engineering Full Course, Lecture 8</a></li><li><a href="../../tutorials/all-checks-pass-is-the-change-ready-to-merge-software-engineerin-6acc7ueilo0/">All Checks Pass. Is the Change Ready to Merge? | Software Engineering Full Course, Lecture 7</a></li></ul></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <strong>SECourses by Dr. Furkan Gözükara</strong> · Mirror Hub &amp; Tutorial Index ·
+  <a href="https://www.youtube.com/@SECourses">YouTube (@SECourses)</a> ·
+  <a href="https://www.patreon.com/SECourses">Patreon 1-Click Installers</a> ·
+  <a href="https://furkangozukara.com/">Official Site (furkangozukara.com)</a> ·
+  <a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388">Discord</a> ·
+  <a href="https://t.me/SECoursesOfficial">Telegram</a>
+</div></footer>
+</body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How To Do SDXL LoRA Training On RunPod With Kohya SS GUI Trainer &amp; Use LoRAs With Automatic1111 UI | SECourses</title>
+<meta name="description" content="If you don&#x27;t have a GPU, or have a strong GPU, or you are using Mac and your computer not supporting Stable Diffusion training, SDXL training, then this is the…">
+<link rel="canonical" href="https://furkangozukara.github.io/secourses-hub/tutorials/how-to-do-sdxl-lora-training-on-runpod-with-kohya-ss-gui-trainer--xewaq54di4/">
+<link rel="alternate" type="application/rss+xml" title="SECourses Tutorials RSS" href="https://furkangozukara.github.io/secourses-hub/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How To Do SDXL LoRA Training On RunPod With Kohya SS GUI Trainer &amp; Use LoRAs With Automatic1111 UI | SECourses">
+<meta property="og:description" content="If you don&#x27;t have a GPU, or have a strong GPU, or you are using Mac and your computer not supporting Stable Diffusion training, SDXL training, then this is the…">
+<meta property="og:image" content="https://i.ytimg.com/vi/-xEwaQ54DI4/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--card2:#172033;--border:#24314a;--txt:#e8eefc;--muted:#9fb0d0;--accent:#4f8cff;--accent2:#ff5c39;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:#7cb0ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--txt)}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem}
+.navlinks a{color:var(--muted);font-weight:600}.navlinks a:hover{color:#fff}
+.hero{padding:36px 0 24px;border-bottom:1px solid var(--border);background:radial-gradient(circle at top right,rgba(79,140,255,.15),transparent 55%)}
+.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2}
+.hero p{margin:0 0 18px;color:var(--muted);max-width:780px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid var(--border);background:var(--card2);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.btn-yt{background:#dc2626;border-color:#dc2626}.btn-pt{background:#f97316;border-color:#f97316}.btn-site{background:var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 16px;align-items:center}
+.search{flex:1;min-width:240px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.96rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.84rem;font-weight:600}
+.chip.active,.chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:#3a517d}
+.thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:#090d14;display:block}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:.78rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--card2);padding:2px 8px;border-radius:6px;color:#b9cef7;font-weight:600}
+.card h3{margin:0;font-size:1rem;line-height:1.35}.card h3 a{color:#fff}
+.card p{margin:0;color:var(--muted);font-size:.86rem;flex:1}
+.card-links{display:flex;gap:10px;font-size:.82rem;font-weight:700;padding-top:6px;border-top:1px solid var(--border)}
+.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;border:1px solid var(--border);background:#000;margin:18px 0}
+.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:22px 0 48px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:1.15rem}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.9rem}
+.chapters li{display:flex;gap:10px;padding:5px 8px;border-radius:8px;background:var(--card2)}
+.ts{font-family:ui-monospace,monospace;color:#7cb0ff;font-weight:700;white-space:nowrap}
+.about-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:26px 0}
+.about-box img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.86rem;margin-top:40px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "How To Do SDXL LoRA Training On RunPod With Kohya SS GUI Trainer & Use LoRAs With Automatic1111 UI", "description": "If you don't have a GPU, or have a strong GPU, or you are using Mac and your computer not supporting Stable Diffusion training, SDXL training, then this is the…", "thumbnailUrl": ["https://i.ytimg.com/vi/-xEwaQ54DI4/maxresdefault.jpg"], "uploadDate": "2023-08-13", "duration": "PT33M33S", "embedUrl": "https://www.youtube-nocookie.com/embed/-xEwaQ54DI4", "contentUrl": "https://www.youtube.com/watch?v=-xEwaQ54DI4", "author": {"@type": "Person", "name": "Dr. Furkan Gözükara", "url": "https://furkangozukara.com/"}}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="../../index.html"><img src="../../assets/secourses-avatar.jpg" alt="SECourses"><span>SECourses Hub</span></a>
+  <nav class="navlinks">
+    <a href="../../index.html">All Tutorials</a>
+    <a href="../../courses/index.html">7 Full Courses</a>
+    <a href="https://furkangozukara.com/" target="_blank" rel="noopener">furkangozukara.com</a>
+    <a href="https://www.youtube.com/@SECourses" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">Patreon</a>
+    <a href="https://t.me/SECoursesOfficial" target="_blank" rel="noopener">Telegram</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div style="padding-top:20px;font-size:.86rem;color:var(--muted)"><a href="../../index.html">All Tutorials</a> / <span>AI Model Training</span></div>
+  <h1 style="margin:10px 0 8px;font-size:clamp(1.4rem,2.6vw,2rem)">How To Do SDXL LoRA Training On RunPod With Kohya SS GUI Trainer &amp; Use LoRAs With Automatic1111 UI</h1>
+  <div class="meta"><span class="badge">AI Model Training</span><span>Published 2023-08-13</span><span>Duration 33:33</span><span>By Dr. Furkan Gözükara (SECourses)</span></div>
+  <div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/-xEwaQ54DI4" title="How To Do SDXL LoRA Training On RunPod With Kohya SS GUI Trainer &amp; Use LoRAs With Automatic1111 UI" loading="lazy" allowfullscreen></iframe></div>
+  <div class="cta-row">
+    <a class="btn btn-yt" href="https://www.youtube.com/watch?v=-xEwaQ54DI4" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <a class="btn btn-pt" href="https://www.patreon.com/posts/84898806" target="_blank" rel="noopener">⚡ 1-Click Installers &amp; Presets (Patreon)</a>
+    <a class="btn btn-site" href="https://furkangozukara.com/videos/how-to-install-and-use-kohya-lora-gui-web-ui-on-runpod-io-with-stable/" target="_blank" rel="noopener">🌐 Source Page on furkangozukara.com</a>
+  </div>
+  <div class="two-col">
+    <div><div class="panel"><h2>Chapters (33)</h2><ul class="chapters"><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=0s" target="_blank" rel="noopener">0:00</a><span>Introduction to easy tutorial of using RunPod to do SDXL training</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=115s" target="_blank" rel="noopener">1:55</a><span>How to start your RunPod machine for Stable Diffusion XL usage and training</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=198s" target="_blank" rel="noopener">3:18</a><span>How to install Kohya on RunPod with a single click installer</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=262s" target="_blank" rel="noopener">4:22</a><span>Important things about using SDXL on RunPod</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=338s" target="_blank" rel="noopener">5:38</a><span>Step by step installation of Kohya SS GUI trainer on RunPod</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=428s" target="_blank" rel="noopener">7:08</a><span>How to terminate automatically started Automatic1111 Instance to free up VRAM</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=446s" target="_blank" rel="noopener">7:26</a><span>How to change relauncher.py file to prevent infinite auto relaunch of Automatic1111 Web UI</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=480s" target="_blank" rel="noopener">8:00</a><span>Where do you need to download and put Stable Diffusion model and VAE files on RunPod</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=538s" target="_blank" rel="noopener">8:58</a><span>How to download Stable Diffusion models into RunPod</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=565s" target="_blank" rel="noopener">9:25</a><span>How to terminate previously started Automatic1111 Web UI instance to free up VRAM before training</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=603s" target="_blank" rel="noopener">10:03</a><span>How to start Kohya GUI after installation</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=642s" target="_blank" rel="noopener">10:42</a><span>How to save and load Kohya training configuration on RunPod</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=654s" target="_blank" rel="noopener">10:54</a><span>How to upload and set your training images</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=721s" target="_blank" rel="noopener">12:01</a><span>How to install runpodctl</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=795s" target="_blank" rel="noopener">13:15</a><span>Why runpodctl is useful</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=831s" target="_blank" rel="noopener">13:51</a><span>How to configure Kohya LoRA training on RunPod for Stable Diffusion XL</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=958s" target="_blank" rel="noopener">15:58</a><span>What is the importance and effect of Network Rank (Dimension)</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1181s" target="_blank" rel="noopener">19:41</a><span>How to update Automatic1111 Web UI on RunPod</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1204s" target="_blank" rel="noopener">20:04</a><span>How to understand your Kohya training completed or not</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1317s" target="_blank" rel="noopener">21:57</a><span>How to start using your trained or downloaded SDXL LoRA models</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1333s" target="_blank" rel="noopener">22:13</a><span>Where the training checkpoint files are saved</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1366s" target="_blank" rel="noopener">22:46</a><span>How you should connect to Automatic1111 Web UI interface on RunPod for image generation</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1395s" target="_blank" rel="noopener">23:15</a><span>How to set best Stable Diffusion VAE file for best image quality</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1413s" target="_blank" rel="noopener">23:33</a><span>How to set full precision VAE on RunPod --no-half-vae</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1458s" target="_blank" rel="noopener">24:18</a><span>Where to find good Stable Diffusion prompts for SDXL and SD 1.5 models</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1505s" target="_blank" rel="noopener">25:05</a><span>How to activate your trained LoRA via appending to the prompt</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1547s" target="_blank" rel="noopener">25:47</a><span>How to improve faces / fix them via using Adetailer automatic inpainting extension</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1604s" target="_blank" rel="noopener">26:44</a><span>How to reload last used prompt and all settings with 1 click</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1612s" target="_blank" rel="noopener">26:52</a><span>How to enable and use adetailer extension</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1626s" target="_blank" rel="noopener">27:06</a><span>In which folder generated images saved and how to download them very fast on RunPod</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1764s" target="_blank" rel="noopener">29:24</a><span>How to test face quality and verify your trained LoRA or DreamBooth models / checkpoints</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1810s" target="_blank" rel="noopener">30:10</a><span>How to do prompt engineering to improve and fix faces</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=-xEwaQ54DI4&amp;t=1926s" target="_blank" rel="noopener">32:06</a><span>How to join our community helping Discord and where to contact to me</span></li></ul></div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><h2>Resources &amp; Links</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.9rem"><li><a href="https://www.youtube.com/watch?v=-xEwaQ54DI4" target="_blank" rel="noopener">Watch Original Video on YouTube</a></li><li><a href="https://www.patreon.com/posts/84898806" target="_blank" rel="noopener">1-Click Installers &amp; Presets on Patreon</a></li><li><a href="https://furkangozukara.com/videos/how-to-install-and-use-kohya-lora-gui-web-ui-on-runpod-io-with-stable/" target="_blank" rel="noopener">Official Source Guide on furkangozukara.com</a></li><li><a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388" target="_blank" rel="noopener">SECourses Discord Community</a></li><li><a href="https://github.com/FurkanGozukara/Stable-Diffusion/blob/main/Tutorials/How-To-Install-Kohya-LoRA-Web-UI-On-RunPod.md" target="_blank" rel="noopener">https://github.com/FurkanGozukara/Stable-Diffusion/blob/main/Tutorials</a></li><li><a href="https://discord.com/servers/software-engineering-courses-secourses-772774097734074388" target="_blank" rel="noopener">https://discord.com/servers/software-engineering-courses-secourses-772</a></li><li><a href="https://www.linkedin.com/in/furkangozukara/" target="_blank" rel="noopener">https://www.linkedin.com/in/furkangozukara/</a></li><li><a href="https://www.instagram.com/gozukarafurkan/" target="_blank" rel="noopener">https://www.instagram.com/gozukarafurkan/</a></li><li><a href="https://medium.com/@furkangozukara" target="_blank" rel="noopener">https://medium.com/@furkangozukara</a></li></ul></div>
+      <div class="panel"><h2>More in AI Model Training</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.88rem"><li><a href="../../tutorials/my-phone-selfie-vs-my-ai-photo-train-your-own-krea-2-model-with-nmppypa0vso/">My Phone Selfie vs My AI Photo: Train Your Own Krea 2 Model With SECourses Musubi Trainer</a></li><li><a href="../../tutorials/generative-ai-full-course-lecture-9-train-your-own-lora-in-comfy-qsnsfbxjmjy/">Generative AI Full Course - Lecture 9: Train Your Own LoRA in ComfyUI with Its Built-In Trainer</a></li><li><a href="../../tutorials/better-than-elevenlabs-ultimate-tts-voice-training-cloning-in-60-ivppvgjqatg/">Better Than ElevenLabs? Ultimate TTS Voice Training &amp; Cloning in 600+ Languages</a></li><li><a href="../../tutorials/generative-ai-full-course-lecture-3-civitai-models-watercolor-lo-a6s6qhl9ybk/">Generative AI Full Course - Lecture 3: Civitai Models &amp; Watercolor LoRAs in ComfyUI</a></li><li><a href="../../tutorials/qwen-image-2512-2511-training-results-are-next-level-33-comfyui-rcoxd9v1t_c/">Qwen Image 2512 &amp; 2511 Training Results Are Next Level + 33 ComfyUI Presets for Image &amp; Video Gen</a></li><li><a href="../../tutorials/wan-2-2-complete-training-tutorial-text-to-image-text-to-video-i-ocekhaspos4/">Wan 2.2 Complete Training Tutorial - Text to Image, Text to Video, Image to Video, Windows &amp; Cloud</a></li></ul></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <strong>SECourses by Dr. Furkan Gözükara</strong> · Mirror Hub &amp; Tutorial Index ·
+  <a href="https://www.youtube.com/@SECourses">YouTube (@SECourses)</a> ·
+  <a href="https://www.patreon.com/SECourses">Patreon 1-Click Installers</a> ·
+  <a href="https://furkangozukara.com/">Official Site (furkangozukara.com)</a> ·
+  <a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388">Discord</a> ·
+  <a href="https://t.me/SECoursesOfficial">Telegram</a>
+</div></footer>
+</body></html>

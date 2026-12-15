@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Clone a Smaller Boot Disk onto a Larger Disk for Free with Clonezilla &amp; Delete Disk Partition | SECourses</title>
+<meta name="description" content="If you want to clone your existing Windows / C drive into a new bigger size disk for free, this tutorial will show you how to use open source Clonezilla to…">
+<link rel="canonical" href="https://furkangozukara.github.io/secourses-hub/tutorials/how-to-clone-a-smaller-boot-disk-onto-a-larger-disk-for-free-wit-nbbxvucci7i/">
+<link rel="alternate" type="application/rss+xml" title="SECourses Tutorials RSS" href="https://furkangozukara.github.io/secourses-hub/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to Clone a Smaller Boot Disk onto a Larger Disk for Free with Clonezilla &amp; Delete Disk Partition | SECourses">
+<meta property="og:description" content="If you want to clone your existing Windows / C drive into a new bigger size disk for free, this tutorial will show you how to use open source Clonezilla to…">
+<meta property="og:image" content="https://i.ytimg.com/vi/NBBxVUcci7I/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--card2:#172033;--border:#24314a;--txt:#e8eefc;--muted:#9fb0d0;--accent:#4f8cff;--accent2:#ff5c39;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:#7cb0ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--txt)}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem}
+.navlinks a{color:var(--muted);font-weight:600}.navlinks a:hover{color:#fff}
+.hero{padding:36px 0 24px;border-bottom:1px solid var(--border);background:radial-gradient(circle at top right,rgba(79,140,255,.15),transparent 55%)}
+.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2}
+.hero p{margin:0 0 18px;color:var(--muted);max-width:780px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid var(--border);background:var(--card2);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.btn-yt{background:#dc2626;border-color:#dc2626}.btn-pt{background:#f97316;border-color:#f97316}.btn-site{background:var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 16px;align-items:center}
+.search{flex:1;min-width:240px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.96rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.84rem;font-weight:600}
+.chip.active,.chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:#3a517d}
+.thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:#090d14;display:block}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:.78rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--card2);padding:2px 8px;border-radius:6px;color:#b9cef7;font-weight:600}
+.card h3{margin:0;font-size:1rem;line-height:1.35}.card h3 a{color:#fff}
+.card p{margin:0;color:var(--muted);font-size:.86rem;flex:1}
+.card-links{display:flex;gap:10px;font-size:.82rem;font-weight:700;padding-top:6px;border-top:1px solid var(--border)}
+.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;border:1px solid var(--border);background:#000;margin:18px 0}
+.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:22px 0 48px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:1.15rem}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.9rem}
+.chapters li{display:flex;gap:10px;padding:5px 8px;border-radius:8px;background:var(--card2)}
+.ts{font-family:ui-monospace,monospace;color:#7cb0ff;font-weight:700;white-space:nowrap}
+.about-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:26px 0}
+.about-box img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.86rem;margin-top:40px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "How to Clone a Smaller Boot Disk onto a Larger Disk for Free with Clonezilla & Delete Disk Partition", "description": "If you want to clone your existing Windows / C drive into a new bigger size disk for free, this tutorial will show you how to use open source Clonezilla to…", "thumbnailUrl": ["https://i.ytimg.com/vi/NBBxVUcci7I/maxresdefault.jpg"], "uploadDate": "2024-03-29", "duration": "PT16M21S", "embedUrl": "https://www.youtube-nocookie.com/embed/NBBxVUcci7I", "contentUrl": "https://www.youtube.com/watch?v=NBBxVUcci7I", "author": {"@type": "Person", "name": "Dr. Furkan Gözükara", "url": "https://furkangozukara.com/"}}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="../../index.html"><img src="../../assets/secourses-avatar.jpg" alt="SECourses"><span>SECourses Hub</span></a>
+  <nav class="navlinks">
+    <a href="../../index.html">All Tutorials</a>
+    <a href="../../courses/index.html">7 Full Courses</a>
+    <a href="https://furkangozukara.com/" target="_blank" rel="noopener">furkangozukara.com</a>
+    <a href="https://www.youtube.com/@SECourses" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">Patreon</a>
+    <a href="https://t.me/SECoursesOfficial" target="_blank" rel="noopener">Telegram</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div style="padding-top:20px;font-size:.86rem;color:var(--muted)"><a href="../../index.html">All Tutorials</a> / <span>AI News &amp; Tech</span></div>
+  <h1 style="margin:10px 0 8px;font-size:clamp(1.4rem,2.6vw,2rem)">How to Clone a Smaller Boot Disk onto a Larger Disk for Free with Clonezilla &amp; Delete Disk Partition</h1>
+  <div class="meta"><span class="badge">AI News &amp; Tech</span><span>Published 2024-03-29</span><span>Duration 16:21</span><span>By Dr. Furkan Gözükara (SECourses)</span></div>
+  <div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/NBBxVUcci7I" title="How to Clone a Smaller Boot Disk onto a Larger Disk for Free with Clonezilla &amp; Delete Disk Partition" loading="lazy" allowfullscreen></iframe></div>
+  <div class="cta-row">
+    <a class="btn btn-yt" href="https://www.youtube.com/watch?v=NBBxVUcci7I" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <a class="btn btn-pt" href="https://www.patreon.com/posts/76398813" target="_blank" rel="noopener">⚡ 1-Click Installers &amp; Presets (Patreon)</a>
+    <a class="btn btn-site" href="https://furkangozukara.com/apps/clonezilla-tutorial-clone-a-boot-disk-to-a-larger-disk-for-free/" target="_blank" rel="noopener">🌐 Source Page on furkangozukara.com</a>
+  </div>
+  <div class="two-col">
+    <div><div class="panel"><h2>Chapters (27)</h2><ul class="chapters"><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=0s" target="_blank" rel="noopener">0:00</a><span>Introduction to how to bootable clone your C drive into a new hard drive / disk / SSD</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=40s" target="_blank" rel="noopener">0:40</a><span>How to download and install Clonezilla</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=75s" target="_blank" rel="noopener">1:15</a><span>How to burn Clonezilla ISO into a bootable USB via using Rufus</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=140s" target="_blank" rel="noopener">2:20</a><span>How to start computer with booting from Bios to start Clonezilla from USB</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=156s" target="_blank" rel="noopener">2:36</a><span>Which option of Clonezilla to start it in the first starting screen</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=166s" target="_blank" rel="noopener">2:46</a><span>Select Clonezilla live VGA with large font and To Ram</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=188s" target="_blank" rel="noopener">3:08</a><span>All steps of Clonezilla cloning process starting from Start Clonezilla screen</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=304s" target="_blank" rel="noopener">5:04</a><span>The advanced parameter that we are going to set to expand our initial disk size to be same as the new bigger disk size</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=330s" target="_blank" rel="noopener">5:30</a><span>Select partition table proportionally</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=354s" target="_blank" rel="noopener">5:54</a><span>One final time check and verify you have selected accurate source disk and target disk</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=395s" target="_blank" rel="noopener">6:35</a><span>Whenever you are watching this tutorial it will be valid and working and here why</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=414s" target="_blank" rel="noopener">6:54</a><span>My cloning speed</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=431s" target="_blank" rel="noopener">7:11</a><span>Extremely crucial step that you need to do after cloning has been completed</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=481s" target="_blank" rel="noopener">8:01</a><span>Extremely crucial setup that you have to do in the bios before going into Windows with both of original and cloned disks are in the system</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=499s" target="_blank" rel="noopener">8:19</a><span>I am not able to set my disk boot priority because I have to use VMD setup</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=509s" target="_blank" rel="noopener">8:29</a><span>How to solve if you can&#x27;t set drive priorities setup problem after disk cloning</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=539s" target="_blank" rel="noopener">8:59</a><span>Windows has started after disk cloning and both original and new disk mounted on the computer</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=556s" target="_blank" rel="noopener">9:16</a><span>How to set back online the older disk in Windows</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=583s" target="_blank" rel="noopener">9:43</a><span>How to verify integrity of the cloning process &amp; verify all cloned files</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=643s" target="_blank" rel="noopener">10:43</a><span>How to compile file verification software exe yourself</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=654s" target="_blank" rel="noopener">10:54</a><span>How to set source and target disk for file verification and verifying cloning integrity</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=702s" target="_blank" rel="noopener">11:42</a><span>Explanation of how the verification software works and what each thing means</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=778s" target="_blank" rel="noopener">12:58</a><span>If the bytes non-matching file count is 0, that means entire disk was perfectly cloned</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=800s" target="_blank" rel="noopener">13:20</a><span>How to delete older C drive partitions and format it so there won&#x27;t be any confliction</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=820s" target="_blank" rel="noopener">13:40</a><span>How to delete disk partitions on Windows by using DiskPart</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=906s" target="_blank" rel="noopener">15:06</a><span>How to initialize and format disk after doing diskpart clean to delete all partitions</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=NBBxVUcci7I&amp;t=936s" target="_blank" rel="noopener">15:36</a><span>Speed testing of Netac NVMe SSD 2TB and Samsung SSD 990 PRO NVMe with Heatsink 4TB</span></li></ul></div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><h2>Resources &amp; Links</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.9rem"><li><a href="https://www.youtube.com/watch?v=NBBxVUcci7I" target="_blank" rel="noopener">Watch Original Video on YouTube</a></li><li><a href="https://www.patreon.com/posts/76398813" target="_blank" rel="noopener">1-Click Installers &amp; Presets on Patreon</a></li><li><a href="https://furkangozukara.com/apps/clonezilla-tutorial-clone-a-boot-disk-to-a-larger-disk-for-free/" target="_blank" rel="noopener">Official Source Guide on furkangozukara.com</a></li><li><a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388" target="_blank" rel="noopener">SECourses Discord Community</a></li><li><a href="https://clonezilla.org/downloads.php" target="_blank" rel="noopener">https://clonezilla.org/downloads.php</a></li><li><a href="https://rufus.ie/downloads/" target="_blank" rel="noopener">https://rufus.ie/downloads/</a></li><li><a href="https://visualstudio.microsoft.com/downloads/" target="_blank" rel="noopener">https://visualstudio.microsoft.com/downloads/</a></li></ul></div>
+      <div class="panel"><h2>More in AI News &amp; Tech</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.88rem"><li><a href="../../tutorials/gpt-6-3-astra-the-5-most-amazing-upgrades-in-openai-s-new-model-idrecuxgx3m/">GPT-6.3 Astra: The 5 Most Amazing Upgrades in OpenAI&#x27;s New Model, Best Parts First</a></li><li><a href="../../tutorials/gpt-6-2-astra-vs-sol-which-one-should-you-actually-use-_dmqo0dzev0/">GPT-6.2 Astra vs Sol: Which One Should You Actually Use?</a></li><li><a href="../../tutorials/claude-fable-5-2-vs-gpt-6-astra-49-1-vs-42-8-on-the-frontiercode-spipvguxjcq/">Claude Fable 5.2 vs GPT-6 Astra: 49.1% vs 42.8% on the FrontierCode 2.0 Coding Test</a></li><li><a href="../../tutorials/generative-ai-full-course-lecture-7-facedetailer-max-size-512-vs-mz37pzorrsi/">Generative AI Full Course - Lecture 7: FaceDetailer Max Size 512 vs 1024 - Keep the Same Face</a></li><li><a href="../../tutorials/generative-ai-full-course-lecture-6-stack-depth-pose-for-structu-h4-f5jx-hqo/">Generative AI Full Course - Lecture 6: Stack Depth + Pose for Structural Control</a></li><li><a href="../../tutorials/generative-ai-full-course-lecture-5-select-objects-with-words-us-djcgvaslg38/">Generative AI Full Course - Lecture 5: Select Objects with Words Using SAM3</a></li></ul></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <strong>SECourses by Dr. Furkan Gözükara</strong> · Mirror Hub &amp; Tutorial Index ·
+  <a href="https://www.youtube.com/@SECourses">YouTube (@SECourses)</a> ·
+  <a href="https://www.patreon.com/SECourses">Patreon 1-Click Installers</a> ·
+  <a href="https://furkangozukara.com/">Official Site (furkangozukara.com)</a> ·
+  <a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388">Discord</a> ·
+  <a href="https://t.me/SECoursesOfficial">Telegram</a>
+</div></footer>
+</body></html>

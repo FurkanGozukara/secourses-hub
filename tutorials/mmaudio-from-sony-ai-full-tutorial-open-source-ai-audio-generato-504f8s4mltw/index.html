@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MMAudio from Sony AI Full Tutorial - Open Source AI Audio Generator for Videos, Images and Text | SECourses</title>
+<meta name="description" content="MMAudio is the currently state of the art (SOTA) open source free to use AI model to generate sounds for videos, images and text prompts. It is so amazing and high…">
+<link rel="canonical" href="https://furkangozukara.github.io/secourses-hub/tutorials/mmaudio-from-sony-ai-full-tutorial-open-source-ai-audio-generato-504f8s4mltw/">
+<link rel="alternate" type="application/rss+xml" title="SECourses Tutorials RSS" href="https://furkangozukara.github.io/secourses-hub/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MMAudio from Sony AI Full Tutorial - Open Source AI Audio Generator for Videos, Images and Text | SECourses">
+<meta property="og:description" content="MMAudio is the currently state of the art (SOTA) open source free to use AI model to generate sounds for videos, images and text prompts. It is so amazing and high…">
+<meta property="og:image" content="https://i.ytimg.com/vi/504f8S4MLTw/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--card2:#172033;--border:#24314a;--txt:#e8eefc;--muted:#9fb0d0;--accent:#4f8cff;--accent2:#ff5c39;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+a{color:#7cb0ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--txt)}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem}
+.navlinks a{color:var(--muted);font-weight:600}.navlinks a:hover{color:#fff}
+.hero{padding:36px 0 24px;border-bottom:1px solid var(--border);background:radial-gradient(circle at top right,rgba(79,140,255,.15),transparent 55%)}
+.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.2}
+.hero p{margin:0 0 18px;color:var(--muted);max-width:780px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid var(--border);background:var(--card2);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.btn-yt{background:#dc2626;border-color:#dc2626}.btn-pt{background:#f97316;border-color:#f97316}.btn-site{background:var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 16px;align-items:center}
+.search{flex:1;min-width:240px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:.96rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.84rem;font-weight:600}
+.chip.active,.chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:#3a517d}
+.thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:#090d14;display:block}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:.78rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--card2);padding:2px 8px;border-radius:6px;color:#b9cef7;font-weight:600}
+.card h3{margin:0;font-size:1rem;line-height:1.35}.card h3 a{color:#fff}
+.card p{margin:0;color:var(--muted);font-size:.86rem;flex:1}
+.card-links{display:flex;gap:10px;font-size:.82rem;font-weight:700;padding-top:6px;border-top:1px solid var(--border)}
+.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;border:1px solid var(--border);background:#000;margin:18px 0}
+.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:22px 0 48px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:1.15rem}
+.chapters{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.9rem}
+.chapters li{display:flex;gap:10px;padding:5px 8px;border-radius:8px;background:var(--card2)}
+.ts{font-family:ui-monospace,monospace;color:#7cb0ff;font-weight:700;white-space:nowrap}
+.about-box{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:26px 0}
+.about-box img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.86rem;margin-top:40px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "MMAudio from Sony AI Full Tutorial - Open Source AI Audio Generator for Videos, Images and Text", "description": "MMAudio is the currently state of the art (SOTA) open source free to use AI model to generate sounds for videos, images and text prompts. It is so amazing and high…", "thumbnailUrl": ["https://i.ytimg.com/vi/504f8S4MLTw/maxresdefault.jpg"], "uploadDate": "2025-03-18", "duration": "PT21M25S", "embedUrl": "https://www.youtube-nocookie.com/embed/504f8S4MLTw", "contentUrl": "https://www.youtube.com/watch?v=504f8S4MLTw", "author": {"@type": "Person", "name": "Dr. Furkan Gözükara", "url": "https://furkangozukara.com/"}}</script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="../../index.html"><img src="../../assets/secourses-avatar.jpg" alt="SECourses"><span>SECourses Hub</span></a>
+  <nav class="navlinks">
+    <a href="../../index.html">All Tutorials</a>
+    <a href="../../courses/index.html">7 Full Courses</a>
+    <a href="https://furkangozukara.com/" target="_blank" rel="noopener">furkangozukara.com</a>
+    <a href="https://www.youtube.com/@SECourses" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.patreon.com/SECourses" target="_blank" rel="noopener">Patreon</a>
+    <a href="https://t.me/SECoursesOfficial" target="_blank" rel="noopener">Telegram</a>
+    <a href="../../feed.xml">RSS</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div style="padding-top:20px;font-size:.86rem;color:var(--muted)"><a href="../../index.html">All Tutorials</a> / <span>AI Video Generation</span></div>
+  <h1 style="margin:10px 0 8px;font-size:clamp(1.4rem,2.6vw,2rem)">MMAudio from Sony AI Full Tutorial - Open Source AI Audio Generator for Videos, Images and Text</h1>
+  <div class="meta"><span class="badge">AI Video Generation</span><span>Published 2025-03-18</span><span>Duration 21:25</span><span>By Dr. Furkan Gözükara (SECourses)</span></div>
+  <div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/504f8S4MLTw" title="MMAudio from Sony AI Full Tutorial - Open Source AI Audio Generator for Videos, Images and Text" loading="lazy" allowfullscreen></iframe></div>
+  <div class="cta-row">
+    <a class="btn btn-yt" href="https://www.youtube.com/watch?v=504f8S4MLTw" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <a class="btn btn-pt" href="https://www.patreon.com/posts/click-to-open-post-used-in-tutorial-117990364" target="_blank" rel="noopener">⚡ 1-Click Installers &amp; Presets (Patreon)</a>
+    <a class="btn btn-site" href="https://furkangozukara.com/videos/mmaudio-from-sony-ai-full-tutorial-open-source-ai-audio-generator-for/" target="_blank" rel="noopener">🌐 Source Page on furkangozukara.com</a>
+  </div>
+  <div class="two-col">
+    <div><div class="panel"><h2>Chapters (32)</h2><ul class="chapters"><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=0s" target="_blank" rel="noopener">0:00</a><span>Introduction to MMAudio: State-of-the-Art AI Audio Generation Model</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=6s" target="_blank" rel="noopener">0:06</a><span>Exploring MMAudio&#x27;s Versatility: Generating Audio from Video, Text, and Images</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=23s" target="_blank" rel="noopener">0:23</a><span>Demonstrating Video to Audio Functionality and Initial Prompting Concepts</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=45s" target="_blank" rel="noopener">0:45</a><span>Showcasing AI Generated Video Examples with Impressive Audio Quality Matching</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=61s" target="_blank" rel="noopener">1:01</a><span>Highlighting Perfect Audio Synchronization with Input Video Content: Mind-blowing Results</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=77s" target="_blank" rel="noopener">1:17</a><span>Illustrating Realistic Video Audio Generation Capabilities with MMAudio for Enhanced Immersion</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=91s" target="_blank" rel="noopener">1:31</a><span>Example of Image Upload and Automatic Audio Generation Based on Visual Input</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=102s" target="_blank" rel="noopener">1:42</a><span>Text Prompt to Audio Generation Demonstration: Creating Soundscapes from Written Descriptions</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=126s" target="_blank" rel="noopener">2:06</a><span>Tutorial Roadmap: Step-by-Step Guide for Local Windows and Cloud Installation Options</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=167s" target="_blank" rel="noopener">2:47</a><span>Accessing Instruction Post &amp; Downloading the Latest MMAudio Installer Zip File - Quick Guide</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=190s" target="_blank" rel="noopener">3:10</a><span>Understanding System Requirements and Performing One-Time Mandatory Setup for AI Applications</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=208s" target="_blank" rel="noopener">3:28</a><span>Detailed Installation Process: Extracting Zip &amp; Running Windows Install.bat Script Locally</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=240s" target="_blank" rel="noopener">4:00</a><span>Clarifying Gradio Application Compatibility and Supported GPU Series (RTX 5000, 4000, 3000, etc.)</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=264s" target="_blank" rel="noopener">4:24</a><span>Verifying Installation Completion, Checking for Errors, and Troubleshooting with Log Files</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=281s" target="_blank" rel="noopener">4:41</a><span>Launching MMAudio: Running Start App.bat and Selecting GPU Option (Above/Below 8GB VRAM)</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=303s" target="_blank" rel="noopener">5:03</a><span>Observing Initial Model Download Process and First Look at the MMAudio User Interface</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=319s" target="_blank" rel="noopener">5:19</a><span>Navigating the Interface: Configuration Settings and Exploring Video to Audio Features</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=330s" target="_blank" rel="noopener">5:30</a><span>Video to Audio Demonstration: Generating Ambient Sound Directly from Video Content Without Prompts</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=381s" target="_blank" rel="noopener">6:21</a><span>Leveraging Google AI Studio for Advanced Prompt Engineering and Enhanced Audio Generation</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=424s" target="_blank" rel="noopener">7:04</a><span>Generating Multiple Audio Variations and Adjusting Key Parameters like Steps &amp; Guidance Strength</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=498s" target="_blank" rel="noopener">8:18</a><span>In-depth Explanation and Demonstration of Batch Processing for Efficient Video to Audio Conversion</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=558s" target="_blank" rel="noopener">9:18</a><span>Understanding Batch Processing Logic: Defining Prompts Per Video and Output Folder Configuration</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=641s" target="_blank" rel="noopener">10:41</a><span>Text to Audio Functionality Deep Dive: Generating Diverse Audio Files Solely from Text Prompts</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=712s" target="_blank" rel="noopener">11:52</a><span>Streamlining Workflow with Batch Processing for Text to Audio: Generating Multiple Prompts at Once</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=770s" target="_blank" rel="noopener">12:50</a><span>Image to Audio Functionality Showcase: Generating Contextual Audio Based on Uploaded Images</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=811s" target="_blank" rel="noopener">13:31</a><span>Optimizing Image to Audio Results with Effective Prompting Techniques for Targeted Sound Design</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=842s" target="_blank" rel="noopener">14:02</a><span>Step-by-Step Guide to Batch Processing for Image to Audio: Automating Audio Generation for Multiple Images</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=888s" target="_blank" rel="noopener">14:48</a><span>Mastering Configuration Settings: Saving, Loading, and Resetting Custom Parameter Presets</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=927s" target="_blank" rel="noopener">15:27</a><span>Live Speed Comparison: Analyzing Performance Differences Between RTX 5090 and 3090 Ti GPUs</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=1070s" target="_blank" rel="noopener">17:50</a><span>Cloud Service Installation Tutorial: Massed Compute, Runpod, and Free Kaggle Account Setup</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=1169s" target="_blank" rel="noopener">19:29</a><span>Kaggle Setup Walkthrough: Importing Notebook, Running the App, and Downloading Generated Files as Zip</span></li><li><a class="ts" href="https://www.youtube.com/watch?v=504f8S4MLTw&amp;t=1218s" target="_blank" rel="noopener">20:18</a><span>Exploring Patreon Exclusive Content, Discord Community, GitHub Repository, Reddit, and LinkedIn Links</span></li></ul></div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="panel"><h2>Resources &amp; Links</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.9rem"><li><a href="https://www.youtube.com/watch?v=504f8S4MLTw" target="_blank" rel="noopener">Watch Original Video on YouTube</a></li><li><a href="https://www.patreon.com/posts/click-to-open-post-used-in-tutorial-117990364" target="_blank" rel="noopener">1-Click Installers &amp; Presets on Patreon</a></li><li><a href="https://furkangozukara.com/videos/mmaudio-from-sony-ai-full-tutorial-open-source-ai-audio-generator-for/" target="_blank" rel="noopener">Official Source Guide on furkangozukara.com</a></li><li><a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388" target="_blank" rel="noopener">SECourses Discord Community</a></li><li><a href="https://youtu.be/DrhUHnYfwC0" target="_blank" rel="noopener">https://youtu.be/DrhUHnYfwC0</a></li><li><a href="http://ncs.io/LightItUp" target="_blank" rel="noopener">http://ncs.io/LightItUp</a></li><li><a href="http://youtu.be/bdE_SyHad90" target="_blank" rel="noopener">http://youtu.be/bdE_SyHad90</a></li></ul></div>
+      <div class="panel"><h2>More in AI Video Generation</h2><ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:.88rem"><li><a href="../../tutorials/ai-video-for-ad-makers-shoot-takes-fix-fast-action-add-voices-wi-eutjjip_21m/">AI Video for Ad Makers: Shoot Takes, Fix Fast Action, Add Voices With MiniMax H3</a></li><li><a href="../../tutorials/every-word-in-sync-as-long-as-your-audio-vidu-s3-avatar-mini-tal-kzvvg2okkqi/">Every Word in Sync, as Long as Your Audio: Vidu S3 Avatar Mini Talking Photo Preset</a></li><li><a href="../../tutorials/tela-c-cuda-engine-minimax-h3-up-to-2x-faster-for-text-to-video-djv29ewbbag/">Tela C++/CUDA Engine: MiniMax H3 Up to 2x Faster for Text to Video, Image to Video and Avatars</a></li><li><a href="../../tutorials/generative-ai-full-course-lecture-11-four-characters-three-voice-wzfrqnxbqf0/">Generative AI Full Course - Lecture 11: Four Characters, Three Voices, One AI Video - MiniMax H3</a></li><li><a href="../../tutorials/recast-a-tv-scene-in-1080p-original-sound-kept-viggle-remake-cha-lc_1tqv6m4k/">Recast a TV Scene in 1080p, Original Sound Kept: Viggle Remake Character Swap in ComfyUI and SwarmUI</a></li><li><a href="../../tutorials/generative-ai-full-course-lecture-10-ai-video-on-your-own-pc-loc-zbultqw81qk/">Generative AI Full Course - Lecture 10: AI Video on Your Own PC - Local Video Models in ComfyUI</a></li></ul></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <strong>SECourses by Dr. Furkan Gözükara</strong> · Mirror Hub &amp; Tutorial Index ·
+  <a href="https://www.youtube.com/@SECourses">YouTube (@SECourses)</a> ·
+  <a href="https://www.patreon.com/SECourses">Patreon 1-Click Installers</a> ·
+  <a href="https://furkangozukara.com/">Official Site (furkangozukara.com)</a> ·
+  <a href="https://discord.com/invite/software-engineering-courses-secourses-772774097734074388">Discord</a> ·
+  <a href="https://t.me/SECoursesOfficial">Telegram</a>
+</div></footer>
+</body></html>
