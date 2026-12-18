@@ -4,6 +4,36 @@
   <link>https://furkangozukara.github.io/secourses-hub/</link>
   <description>Free tutorials on ComfyUI, SwarmUI, Local Generative AI, Blender, C#, and Software Engineering.</description>
   <item>
+    <title>How to Remove Backgrounds, Key Green Screen, Mask Objects and Capture Motion on Your Own PC</title>
+    <link>https://furkangozukara.github.io/secourses-hub/tutorials/how-to-remove-backgrounds-key-green-screen-mask-objects-and-capt-gwputv7rcbm/</link>
+    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/how-to-remove-backgrounds-key-green-screen-mask-objects-and-capt-gwputv7rcbm/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Remove any background from pictures and video, key green and blue screen, mask any object by typing a word, and turn an ordinary video into a 3D animation for… Watch on YouTube: https://www.youtube.com/watch?v=gwpUtV7rCbM | Patreon: https://www.patreon.com/posts/121679760 | Guide: https://furkangozukara.com/</description>
+  </item>  <item>
+    <title>New Tela Engine: MiniMax H3 Image to Video and References Up to 1.73x Faster (RTX 5090)</title>
+    <link>https://furkangozukara.github.io/secourses-hub/tutorials/new-tela-engine-minimax-h3-image-to-video-and-references-up-to-1-eyaomolu-2a/</link>
+    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/new-tela-engine-minimax-h3-image-to-video-and-references-up-to-1-eyaomolu-2a/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Tela 0.5.21 for MiniMax H3: on an RTX 5090, image to video ran 1.73x faster with Tela and Spark than on ComfyUI&#x27;s own engine, and the presets now run their own… Watch on YouTube: https://www.youtube.com/watch?v=eyaOmoLU-2A | Patreon: https://www.patreon.com/posts/105023709 | Guide: https://furkangozukara.com/videos/tela-c-cuda-engine-minimax-h3-up-to-2x-faster-for-text-to-video-image/</description>
+  </item>  <item>
+    <title>Cryptomatte in Blender: Pick One Object and Grade Only It | Lecture 13</title>
+    <link>https://furkangozukara.github.io/secourses-hub/tutorials/cryptomatte-in-blender-pick-one-object-and-grade-only-it-lecture-wqfelkp7eao/</link>
+    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/cryptomatte-in-blender-pick-one-object-and-grade-only-it-lecture-wqfelkp7eao/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Compositing in Blender 5.2: Lecture 13 finishes the Lumen Field Station render (Exposure grade, Cryptomatte lift on the courier, restrained Bloom, Bypass switch),… Watch on YouTube: https://www.youtube.com/watch?v=WQFelKP7eao | Patreon: https://www.patreon.com/SECourses | Guide: https://furkangozukara.com/</description>
+  </item>  <item>
+    <title>Generative AI Full Course - Lecture 13: Pixal3D in ComfyUI • Follow a Photo Through the 3D Graph</title>
+    <link>https://furkangozukara.github.io/secourses-hub/tutorials/generative-ai-full-course-lecture-13-pixal3d-in-comfyui-follow-a-weichq2kpla/</link>
+    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/generative-ai-full-course-lecture-13-pixal3d-in-comfyui-follow-a-weichq2kpla/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Can AI reconstruct a handle it never saw? Turn a single photo into a textured 3D model in ComfyUI, then rotate it and check the hidden side against the real mug. Watch on YouTube: https://www.youtube.com/watch?v=WeICHQ2kpLA | Patreon: https://www.patreon.com/SECourses | Guide: https://furkangozukara.com/videos/generative-ai-full-course-lecture-13-pixal3d-in-comfyui-follow-a/</description>
+  </item>  <item>
+    <title>AI Code and AI Tests Agree. Both Can Still Be Wrong | Software Engineering Full Course, Lecture 13</title>
+    <link>https://furkangozukara.github.io/secourses-hub/tutorials/ai-code-and-ai-tests-agree-both-can-still-be-wrong-software-engi-s4n9arqm_ii/</link>
+    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/ai-code-and-ai-tests-agree-both-can-still-be-wrong-software-engi-s4n9arqm_ii/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Lecture 13 of the Software Engineering course: an assistant drafts a duration check that explains itself and passes its own five tests, yet rejects a valid… Watch on YouTube: https://www.youtube.com/watch?v=s4N9ArqM_iI | Patreon: https://www.patreon.com/SECourses | Guide: https://furkangozukara.com/videos/ai-code-and-ai-tests-agree-both-can-still-be-wrong-software/</description>
+  </item>  <item>
     <title>AI Video for Ad Makers: Shoot Takes, Fix Fast Action, Add Voices With MiniMax H3</title>
     <link>https://furkangozukara.github.io/secourses-hub/tutorials/ai-video-for-ad-makers-shoot-takes-fix-fast-action-add-voices-wi-eutjjip_21m/</link>
     <guid>https://furkangozukara.github.io/secourses-hub/tutorials/ai-video-for-ad-makers-shoot-takes-fix-fast-action-add-voices-wi-eutjjip_21m/</guid>
@@ -573,35 +603,5 @@
     <guid>https://furkangozukara.github.io/secourses-hub/tutorials/famous-donald-trump-pre-election-speech-we-are-finally-putting-a-0mdb6svm924/</guid>
     <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>
     <description>I have upscaled the famous Donald Trump election campaign speech Watch on YouTube: https://www.youtube.com/watch?v=0mDB6Svm924 | Patreon: https://www.patreon.com/posts/secourses-upscaler-pro-150202809 | Guide: https://furkangozukara.com/videos/famous-donald-trump-pre-election-speech-we-are-finally-putting/</description>
-  </item>  <item>
-    <title>Best part of Steve Jobs&#x27;s introduces the iPod - 2001 - Video restored with SECourses Upscaler Pro</title>
-    <link>https://furkangozukara.github.io/secourses-hub/tutorials/best-part-of-steve-jobs-s-introduces-the-ipod-2001-video-restore-vlig9vikkno/</link>
-    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/best-part-of-steve-jobs-s-introduces-the-ipod-2001-video-restore-vlig9vikkno/</guid>
-    <pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
-    <description>I have upsed our SECourses Upscaler Pro App to 4x Upscale with SeedVR2 and 2x FPS Frame interpolation with RIFE Watch on YouTube: https://www.youtube.com/watch?v=VLIG9viKKNo | Patreon: https://www.patreon.com/posts/secourses-upscaler-pro-150202809 | Guide: https://furkangozukara.com/videos/best-part-of-steve-jobs-s-introduces-the-ipod-2001-video-restored/</description>
-  </item>  <item>
-    <title>Donald Trump 2011: &quot;Our president will start a war with Iran because he has absolutely no ability..&quot;</title>
-    <link>https://furkangozukara.github.io/secourses-hub/tutorials/donald-trump-2011-our-president-will-start-a-war-with-iran-becau-nhce8n6vsxe/</link>
-    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/donald-trump-2011-our-president-will-start-a-war-with-iran-becau-nhce8n6vsxe/</guid>
-    <pubDate>Sat, 28 Feb 2026 00:00:00 +0000</pubDate>
-    <description>I have upscaled the famous Donald Trump speech from 2011 with SECourses Upscaler Pro FlashVSR+ model : &quot;Our president will start a war with Iran because he has… Watch on YouTube: https://www.youtube.com/watch?v=NHCe8n6vsXE | Patreon: https://www.patreon.com/posts/secourses-upscaler-pro-150202809 | Guide: https://furkangozukara.com/videos/donald-trump-2011-our-president-will-start-a-war-with-iran-because-he/</description>
-  </item>  <item>
-    <title>German Chancellor Merz visits Unitree Robotics in Hangzhou, China, checks out martial-arts robots</title>
-    <link>https://furkangozukara.github.io/secourses-hub/tutorials/german-chancellor-merz-visits-unitree-robotics-in-hangzhou-china-i7hzcmh1dk0/</link>
-    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/german-chancellor-merz-visits-unitree-robotics-in-hangzhou-china-i7hzcmh1dk0/</guid>
-    <pubDate>Thu, 26 Feb 2026 00:00:00 +0000</pubDate>
-    <description>Upscaled to 2x with SECourses Upscaler Pro App Watch on YouTube: https://www.youtube.com/watch?v=i7Hzcmh1dK0 | Patreon: https://www.patreon.com/posts/secourses-upscaler-pro-150202809 | Guide: https://furkangozukara.com/videos/german-chancellor-merz-visits-unitree-robotics-in-hangzhou-china/</description>
-  </item>  <item>
-    <title>Still think the global tech race is a one-sided game? Listen NVIDIA CEO Jensen Huang.</title>
-    <link>https://furkangozukara.github.io/secourses-hub/tutorials/still-think-the-global-tech-race-is-a-one-sided-game-listen-nvid-ucio5ohmx6c/</link>
-    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/still-think-the-global-tech-race-is-a-one-sided-game-listen-nvid-ucio5ohmx6c/</guid>
-    <pubDate>Wed, 25 Feb 2026 00:00:00 +0000</pubDate>
-    <description>Still think the global tech race is a one-sided game? Listen NVIDIA CEO Jensen Huang. Watch on YouTube: https://www.youtube.com/watch?v=Ucio5oHmX6c | Patreon: https://www.patreon.com/posts/secourses-upscaler-pro-150202809 | Guide: https://furkangozukara.com/videos/still-think-the-global-tech-race-is-a-one-sided-game-listen-nvidia/</description>
-  </item>  <item>
-    <title>You can restore and upscale into real HD footage older videos with SECourses Upscaler Pro</title>
-    <link>https://furkangozukara.github.io/secourses-hub/tutorials/you-can-restore-and-upscale-into-real-hd-footage-older-videos-wi-eg6tmxsd8z0/</link>
-    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/you-can-restore-and-upscale-into-real-hd-footage-older-videos-wi-eg6tmxsd8z0/</guid>
-    <pubDate>Tue, 24 Feb 2026 00:00:00 +0000</pubDate>
-    <description>Free SECourses step-by-step video tutorial, timestamps, and 1-click installer resources. Watch on YouTube: https://www.youtube.com/watch?v=eG6TmXSd8Z0 | Patreon: https://www.patreon.com/posts/secourses-upscaler-pro-150202809 | Guide: https://furkangozukara.com/videos/you-can-restore-and-upscale-into-real-hd-footage-older-videos-with/</description>
   </item>
 </channel></rss>
