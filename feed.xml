@@ -4,6 +4,24 @@
   <link>https://furkangozukara.github.io/secourses-hub/</link>
   <description>Free tutorials on ComfyUI, SwarmUI, Local Generative AI, Blender, C#, and Software Engineering.</description>
   <item>
+    <title>Generative AI Full Course - Lecture 14: Consistent Character AI Video: One Image, Three Shots, Qwen</title>
+    <link>https://furkangozukara.github.io/secourses-hub/tutorials/generative-ai-full-course-lecture-14-consistent-character-ai-vid-otxnm0u6m-s/</link>
+    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/generative-ai-full-course-lecture-14-consistent-character-ai-vid-otxnm0u6m-s/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Make an AI video with a consistent character in ComfyUI: one image of a lighthouse keeper becomes three shots with voice and music, made locally from a written… Watch on YouTube: https://www.youtube.com/watch?v=otXnM0u6m-s | Patreon: https://www.patreon.com/SECourses | Guide: https://furkangozukara.com/videos/generative-ai-full-course-lecture-14-consistent-character-ai-video/</description>
+  </item>  <item>
+    <title>Turn a Blender Animation Into a Movie: Audio, Credits and Fades in One MP4 | Lecture 14</title>
+    <link>https://furkangozukara.github.io/secourses-hub/tutorials/turn-a-blender-animation-into-a-movie-audio-credits-and-fades-in-9gz1vax71vy/</link>
+    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/turn-a-blender-animation-into-a-movie-audio-credits-and-fades-in-9gz1vax71vy/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Turn a Blender animation into a finished MP4: edit rendered frames with sound and a title in the Video Sequencer, then export a GLB and pack the project. Lecture… Watch on YouTube: https://www.youtube.com/watch?v=9GZ1vax71VY | Patreon: https://www.patreon.com/SECourses | Guide: https://furkangozukara.com/videos/turn-a-blender-animation-into-a-movie-audio-credits-and-fades-in-one/</description>
+  </item>  <item>
+    <title>Hidden Costs of a Microservice: Booking System Design | Software Engineering Full Course, Lecture 14</title>
+    <link>https://furkangozukara.github.io/secourses-hub/tutorials/hidden-costs-of-a-microservice-booking-system-design-software-en--7y7k_pzxj4/</link>
+    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/hidden-costs-of-a-microservice-booking-system-design-software-en--7y7k_pzxj4/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Booking system design from request to release: a room must close for maintenance while Bo already holds a booking, and a separate service for it has hidden costs.… Watch on YouTube: https://www.youtube.com/watch?v=-7Y7k_PZxJ4 | Patreon: https://www.patreon.com/SECourses | Guide: https://furkangozukara.com/videos/hidden-costs-of-a-microservice-booking-system-design-software/</description>
+  </item>  <item>
     <title>A Fist Bump From a Talking Photo: Long AI Avatars With Hand Gestures, Lip Sync, SenseNova Realita</title>
     <link>https://furkangozukara.github.io/secourses-hub/tutorials/a-fist-bump-from-a-talking-photo-long-ai-avatars-with-hand-gestu-hbwpvmttv1e/</link>
     <guid>https://furkangozukara.github.io/secourses-hub/tutorials/a-fist-bump-from-a-talking-photo-long-ai-avatars-with-hand-gestu-hbwpvmttv1e/</guid>
@@ -585,23 +603,5 @@
     <guid>https://furkangozukara.github.io/secourses-hub/tutorials/free-suno-killer-i-tested-ace-step-1-5-xl-on-my-pc-2pvmrobv6xi/</guid>
     <pubDate>Sat, 16 May 2026 00:00:00 +0000</pubDate>
     <description>Install and use ACEStep 1.5 XL Premium, a locally runnable, open-source AI music and song generation application for Windows, RunPod, Massed Compute, SimplePod and… Watch on YouTube: https://www.youtube.com/watch?v=2PVmRObV6xI | Patreon: https://www.patreon.com/posts/ace-step-1-5-xl-premium-157675060 | Guide: https://furkangozukara.com/videos/free-suno-killer-i-tested-ace-step-1-5-xl-on-my-pc/</description>
-  </item>  <item>
-    <title>The New Best AI Subtitle Model? Canary Qwen 2.5B Tested Against Whisper Large V3</title>
-    <link>https://furkangozukara.github.io/secourses-hub/tutorials/the-new-best-ai-subtitle-model-canary-qwen-2-5b-tested-against-w-4lak6sf1qf8/</link>
-    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/the-new-best-ai-subtitle-model-canary-qwen-2-5b-tested-against-w-4lak6sf1qf8/</guid>
-    <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>
-    <description>NVIDIA NeMo Canary-Qwen-2.5B is an English speech recognition model that achieves state-of-the art performance on multiple English speech benchmarks. Canary model… Watch on YouTube: https://www.youtube.com/watch?v=4lAk6sf1qF8 | Patreon: https://www.patreon.com/posts/whisper-webui-to-145395299 | Guide: https://furkangozukara.com/videos/the-new-best-ai-subtitle-model-canary-qwen-2-5b-tested-against/</description>
-  </item>  <item>
-    <title>The ULTIMATE Guide to AI Voice Cloning: RVC WebUI (Zero to Hero)</title>
-    <link>https://furkangozukara.github.io/secourses-hub/tutorials/the-ultimate-guide-to-ai-voice-cloning-rvc-webui-zero-to-hero-zrrzvd4wnys/</link>
-    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/the-ultimate-guide-to-ai-voice-cloning-rvc-webui-zero-to-hero-zrrzvd4wnys/</guid>
-    <pubDate>Thu, 09 Apr 2026 00:00:00 +0000</pubDate>
-    <description>Ultimate AI Voice Changer Tutorial: SECourses Premium RVC Web UI (Windows, RunPod &amp; Massed Compute). This video is only for educational and responsible usage… Watch on YouTube: https://www.youtube.com/watch?v=ZRrzvD4wNys | Patreon: https://www.patreon.com/posts/rvc-web-ui-app-installer-zip-file-149104996 | Guide: https://furkangozukara.com/apps/rvc-webui-the-ultimate-ai-voice-cloning-guide-zero-to-hero/</description>
-  </item>  <item>
-    <title>SECourses LeVo Song Generator Upgraded to Next Level - Massive VRAM and Quality Improvements</title>
-    <link>https://furkangozukara.github.io/secourses-hub/tutorials/secourses-levo-song-generator-upgraded-to-next-level-massive-vra-t_uj50lzvss/</link>
-    <guid>https://furkangozukara.github.io/secourses-hub/tutorials/secourses-levo-song-generator-upgraded-to-next-level-massive-vra-t_uj50lzvss/</guid>
-    <pubDate>Sun, 15 Mar 2026 00:00:00 +0000</pubDate>
-    <description>There was a newer Levo Song model publish like 3 days ago. I have been working since it was published. Now we are using it and it is fully automatic to install and… Watch on YouTube: https://www.youtube.com/watch?v=t_uJ50LZVss | Patreon: https://www.patreon.com/posts/SECourses-LeVo-Song-Generator-App-Download-135592123 | Guide: https://furkangozukara.com/apps/levo-song-generator-1-click-local-music-app-with-batch-features/</description>
   </item>
 </channel></rss>
